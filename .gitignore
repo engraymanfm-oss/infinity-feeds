@@ -1,3 +1,8 @@
 data/*.tmp
 __pycache__/
 *.pyc
+
+# كاشات ثقيلة (IMDb وغيرها) - تُعاد في كل تشغيل ولا تُرفع
+data/.cache/
+*.tsv.gz
+*.gz
