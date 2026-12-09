@@ -1,6 +1,6 @@
 {
  "fixtures": {
-  "updated": "09/12 20:05 بتوقيت الرياض",
+  "updated": "09/12 22:34 بتوقيت الرياض",
   "src": "ESPN + يلا كورة (https://www.yallakora.com/matches-center)",
   "leagues": [
    {
@@ -10,7 +10,10 @@
      [
       "2026-12-09T22:00",
       "Rayo Vallecano",
-      "Athletic Club"
+      "Athletic Club",
+      0,
+      2,
+      "مباشر · 45'+13'"
      ],
      [
       "2026-12-11T23:00",
@@ -497,7 +500,7 @@
   "note": "المصادر: ESPN للقادمة والمباشرة والنتائج، ويلا كورة لمركز المباريات بالعربي. المواعيد بتوقيت الرياض."
  },
  "yalla": {
-  "updated": "09/12 20:05 بتوقيت الرياض",
+  "updated": "09/12 22:35 بتوقيت الرياض",
   "src": "https://www.yallakora.com/matches-center",
   "leagues": [
    {
@@ -509,9 +512,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2024/7/3/modern-12024_7_3_22_17.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/10/9/AlQanah2018_10_9_12_34.jpg",
       "t": "21:00",
-      "s": "",
-      "st": "soon",
-      "ch": "ON Sport MAX الأسبوع العاشر لم تبدأ",
+      "s": "0-0",
+      "st": "live",
+      "ch": "ON Sport MAX الأسبوع العاشر الشوط الأول",
       "u": "https://www.yallakora.com/egyptian-league/3031/match/112081/%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d8%a8%d9%88%d8%b1%d8%aa-%d8%a7%d9%84%d9%82%d9%86%d8%a7%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a#MC_MatcheDetails"
      },
      {
@@ -520,9 +523,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/Zamalek2018_7_24_13_31.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/elmasry2018_7_24_13_30.jpg",
       "t": "21:00",
-      "s": "",
-      "st": "soon",
-      "ch": "ON Sport الأسبوع العاشر لم تبدأ",
+      "s": "1-1",
+      "st": "live",
+      "ch": "ON Sport الأسبوع العاشر الشوط الثاني",
       "u": "https://www.yallakora.com/egyptian-league/3031/match/112082/%d8%a7%d9%84%d8%b2%d9%85%d8%a7%d9%84%d9%83-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a#MC_MatcheDetails"
      }
     ]
@@ -536,9 +539,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/9/5/RayoVallecano2021_9_5_14_18.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/AthleticBilbao2018_7_29_14_44.jpg",
       "t": "22:00",
-      "s": "",
-      "st": "soon",
-      "ch": "بى ان سبورت 5 HD الأسبوع الثامن لم تبدأ",
+      "s": "0-2",
+      "st": "live",
+      "ch": "بى ان سبورت 5 HD الأسبوع الثامن الشوط الأول",
       "u": "https://www.yallakora.com/la-liga/3034/match/112643/%d8%b1%d8%a7%d9%8a%d9%88-%d9%81%d8%a7%d9%8a%d9%8a%d9%83%d8%a7%d9%86%d9%88-%d8%a3%d8%aa%d9%84%d8%aa%d9%8a%d9%83-%d8%a8%d9%84%d8%a8%d8%a7%d9%88--%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d8%b3%d8%a8%d8%a7%d9%86%d9%8a#MC_MatcheDetails"
      }
     ]
@@ -552,9 +555,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/12/8/1200px-Palmeiras_logo.svg2021_12_8_19_3.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/12/4/Club_Toluca_Logo.svg2026_12_4_18_20.webp",
       "t": "20:00",
-      "s": "0-0",
-      "st": "live",
-      "ch": "beIN SPORTS 2 ديربي الأمريكتين الشوط الأول",
+      "s": "2-1",
+      "st": "finished",
+      "ch": "beIN SPORTS 2 ديربي الأمريكتين انتهت",
       "u": "https://www.yallakora.com/fifa-intercontinental-cup/3059/match/115127/%d8%a8%d8%a7%d9%84%d9%85%d9%8a%d8%b1%d8%a7%d8%b3-%d8%af%d9%8a%d8%a8%d9%88%d8%b1%d8%aa%d9%8a%d9%81%d9%88-%d8%aa%d9%88%d9%84%d9%88%d9%83%d8%a7-%d9%83%d8%a3%d8%b3-%d8%a5%d9%86%d8%aa%d8%b1%d9%83%d9%88%d9%86%d8%aa%d9%8a%d9%86%d9%86%d8%aa%d8%a7%d9%84#MC_MatcheDetails"
      }
     ]
@@ -568,9 +571,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/RealBetis2018_7_29_14_50.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2024/8/12/10472024_8_12_20_53.jpg",
       "t": "20:45",
-      "s": "",
-      "st": "soon",
-      "ch": "beIN SPORTS 4 الجولة السادسة لم تبدأ",
+      "s": "0-0",
+      "st": "live",
+      "ch": "beIN SPORTS 4 الجولة السادسة الشوط الثاني",
       "u": "https://www.yallakora.com/uefa/3049/match/114355/%d8%b1%d9%8a%d8%a7%d9%84-%d8%a8%d9%8a%d8%aa%d9%8a%d8%b3-%d9%83%d9%88%d9%85%d9%88-%d8%af%d9%88%d8%b1%d9%8a-%d8%a3%d8%a8%d8%b7%d8%a7%d9%84-%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d8%a7#MC_MatcheDetails"
      },
      {
@@ -579,9 +582,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/9/7/SlovanBratislava2021_9_7_11_11.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2015/2/19/Shakhtar%20Donetsk2015_2_19_18_31.jpg",
       "t": "20:45",
-      "s": "",
-      "st": "soon",
-      "ch": "beIN SPORTS 5 الجولة السادسة لم تبدأ",
+      "s": "0-3",
+      "st": "live",
+      "ch": "beIN SPORTS 5 الجولة السادسة الشوط الثاني",
       "u": "https://www.yallakora.com/uefa/3049/match/114356/%d8%b3%d9%84%d9%88%d9%81%d8%a7%d9%86-%d8%a8%d8%b1%d8%a7%d8%aa%d9%8a%d8%b3%d9%84%d8%a7%d9%81%d8%a7-%d8%b4%d8%a7%d8%ae%d8%aa%d8%a7%d8%b1-%d8%af%d9%88%d9%86%d9%8a%d8%aa%d8%b3%d9%83-%d8%af%d9%88%d8%b1%d9%8a-%d8%a3%d8%a8%d8%b7%d8%a7%d9%84-%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d8%a7#MC_MatcheDetails"
      },
      {
