@@ -1,6 +1,6 @@
 {
  "fixtures": {
-  "updated": "09/12 14:09 بتوقيت الرياض",
+  "updated": "09/12 17:09 بتوقيت الرياض",
   "src": "ESPN + يلا كورة (https://www.yallakora.com/matches-center)",
   "leagues": [
    {
@@ -497,7 +497,7 @@
   "note": "المصادر: ESPN للقادمة والمباشرة والنتائج، ويلا كورة لمركز المباريات بالعربي. المواعيد بتوقيت الرياض."
  },
  "yalla": {
-  "updated": "09/12 14:10 بتوقيت الرياض",
+  "updated": "09/12 17:10 بتوقيت الرياض",
   "src": "https://www.yallakora.com/matches-center",
   "leagues": [
    {
@@ -688,9 +688,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/8/18/EtoileDuSahel2018_8_18_21_33.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/Africain2018_7_24_12_32.jpg",
       "t": "16:00",
-      "s": "",
-      "st": "soon",
-      "ch": "الأسبوع التاسع لم تبدأ",
+      "s": "1-1",
+      "st": "live",
+      "ch": "الأسبوع التاسع الشوط الأول",
       "u": "https://www.yallakora.com/tunisian-league/3044/match/114888/%d8%a7%d9%84%d9%86%d8%ac%d9%85-%d8%a7%d9%84%d8%b3%d8%a7%d8%ad%d9%84%d9%89--%d8%a7%d9%84%d8%a7%d9%81%d8%b1%d9%8a%d9%82%d9%8a-%d8%a7%d9%84%d8%aa%d9%88%d9%86%d8%b3%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%aa%d9%88%d9%86%d8%b3%d9%8a#MC_MatcheDetails"
      },
      {
@@ -699,9 +699,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/8/18/AlTraji2018_8_18_22_5.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/teamlogo/HammamSosa6-10-2010-21-22-7.png",
       "t": "16:00",
-      "s": "",
-      "st": "soon",
-      "ch": "الأسبوع التاسع لم تبدأ",
+      "s": "0-0",
+      "st": "live",
+      "ch": "الأسبوع التاسع الشوط الأول",
       "u": "https://www.yallakora.com/tunisian-league/3044/match/114889/%d8%a7%d9%84%d8%aa%d8%b1%d8%ac%d9%89-%d8%a7%d9%84%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a-%d8%a3%d9%85%d9%84-%d8%ad%d9%85%d8%a7%d9%85-%d8%b3%d9%88%d8%b3%d8%a9--%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%aa%d9%88%d9%86%d8%b3%d9%8a#MC_MatcheDetails"
      }
     ]
