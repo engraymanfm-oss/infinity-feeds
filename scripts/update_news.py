@@ -512,7 +512,7 @@ def og_image(url: str) -> str:
 
 
 WIKI_UA = ("InfinityPlatformBot/1.0 (https://github.com/engraymanfm-oss/infinity-platform; "
-           "contact: engraymanfm@gmail.com) python-urllib/3.12")
+           "contact: eng.of.infinity@gmail.com) python-urllib/3.12")
 WIKI_CACHE = ROOT / 'scripts' / 'image-cache.json'
 POSTERS_RE = re.compile(r"^const POSTERS=\{.*\};[ \t]*$", re.M)
 CLUBS_RE = re.compile(r"^const CLUBS=\{.*\};[ \t]*$", re.M)
