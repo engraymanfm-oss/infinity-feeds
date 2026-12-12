@@ -9,9 +9,11 @@
   3. Wikipedia      · صورة صندوق المعلومات (البوستر) بعرض 400px لكل مقالة فيلم.
   4. Rotten Tomatoes · صفحة الفيلم نفسها: نسبة الطماطم (Tomatometer).
 
-الترتيب: ترتيب IMDb المرجّح بعدد الأصوات
-    WR = (v/(v+m))·R + (m/(v+m))·C     حيث C = 6.9 ومتوسط m لكل نوع
-حتى لا يتصدّر فيلم غامض بـ 7000 صوت على كلاسيكية يشاهدها الملايين.
+الترتيب: قاعدة movie_rank.py المشتركة (سقف التقييم بحسب الأصوات ← ترتيب IMDb
+    مرجّح ← البوستر الحقيقي أولًا): تقييم 8.8+ يشترط أصواتًا موثّقة (50,000 لـ9.0+)،
+    والعنوان القليل الأصوات يُسقَف تقييمه ولا يُحذف، حتى لا يتصدّر فيلم غامض
+    بـ 7000 صوت على كلاسيكية يشاهدها الملايين. القاعدة نفسها مطبَّقة في
+    infinity-platform (index.html) وفي scripts/rerank_movies.py.
 
 الكتابة تراكمية: فشل نوع واحد لا يمسّ بقية الأنواع، والنوع الذي يفشل يبقى بنسخته
 السابقة، ومعه عدّاد `arch` لكل ما ظهر في النوع عبر التحديثات.
@@ -36,6 +38,11 @@ from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import movie_rank  # noqa: E402  قاعدة الترتيب الموحّدة (سقف الأصوات + Bayesian + البوستر)
+
 OUT = os.path.join(ROOT, "data", "movies-top30.json")
 CACHE_DIR = os.path.join(ROOT, "data", ".cache", "imdb")
 RT_CACHE = os.path.join(HERE, "movies-rt-cache.json")
@@ -328,8 +335,7 @@ def asian_ids(movies):
     for tt, x in movies.items():
         if x["v"] < 20000:
             continue
-        wr = (x["v"] / (x["v"] + 40000)) * x["r"] + (40000 / (x["v"] + 40000)) * BAYES_C
-        ranked.append((wr, tt))
+        ranked.append((movie_rank.score(x["r"], x["v"], 40000), tt))
     ranked.sort(reverse=True)
     cand = [tt for _, tt in ranked[:700]]
     hits = set()
@@ -472,8 +478,8 @@ def main():
                     continue
             elif not (set(gs) & set(x["g"])):
                 continue
-            wr = (x["v"] / (x["v"] + m)) * x["r"] + (m / (x["v"] + m)) * BAYES_C
-            pool.append((wr, x["v"], tt))
+            # ترتيب واحد مشترك: سقف التقييم بحسب الأصوات ثم IMDb المرجّح
+            pool.append((movie_rank.score(x["r"], x["v"], m), x["v"], tt))
         pool.sort(reverse=True)
         chosen[ar] = [tt for _, _, tt in pool[:CANDIDATES]]
         log("  ·", ar, len(pool), "مرشحًا")
@@ -550,6 +556,9 @@ def main():
                 if x["t"] not in have:
                     ordered.append(x)
                     have.add(x["t"])
+        # ترتيب نهائي واحد للقائمة كلها (بما فيها عناوين الدورات السابقة) بالقاعدة
+        # المشتركة: بوستر حقيقي أولًا، ثم الدرجة المسقوفة المرجّحة، ثم الأصوات.
+        ordered.sort(key=lambda x: movie_rank.item_key(x, m))
         # تراكمي: عدّ كل عنوان ظهر في النوع سابقًا أو الآن
         prev = old_genres.get(ar) or {}
         seen = set(arch.get(ar, [])) | {x["t"] for x in prev.get("items", [])} | {x["t"] for x in ordered}
