@@ -1,0 +1,25 @@
+## Dependabot — تحديث GitHub Actions دوريًا (تحصين 2026-12-13)
+## المستودع عام: تحديثات Actions مجانية ولا تستهلك دقائق خاصة.
+## كل Actions في barca.yml وnews.yml مثبّتة بـcommit SHA كامل (وسم الإصدار في تعليق)،
+## وهذا الملف هو ما يرفعها بأمان: Dependabot يفتح PR يغيّر الـSHA والوسم معًا.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "Asia/Riyadh"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
