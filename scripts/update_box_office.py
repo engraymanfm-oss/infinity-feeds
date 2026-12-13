@@ -123,6 +123,7 @@ def clean_title(s: str) -> str:
     for _ in range(3):
         s = PAREN_CUT.sub("", s)
     s = SUFFIX_CUT.sub("", s)
+    s = re.sub(r"\s*[\(\[]\s*(?:إعادة\s*إصدار|اعادة\s*اصدار|إعادة\s*عرض|مدبلج|دبلجة|نسخة\s*عربية|نسخة\s*مدبلجة)\s*[\)\]]", "", s)
     s = re.sub(r"\s{2,}", " ", s).strip(" -–—:")
     return s
 
@@ -277,6 +278,22 @@ def vox_list(path: str) -> list[dict]:
     return out
 
 
+def vox_ar_titles() -> dict:
+    """عناوين عربية حقيقية من صفحات VOX العربية (بلا مفتاح) — slug -> عنوان."""
+    out = {}
+    for path in ("whatson", "comingsoon"):
+        h = http_text(f"{VOX}/ar/movies/{path}", timeout=45, retries=1)
+        for tag in re.findall(r'<article[^>]*class="movie-summary"[^>]*>', h):
+            slug = re.search(r'data-slug="([^"]+)"', tag)
+            title = re.search(r'data-title="([^"]*)"', tag)
+            if not slug or not title:
+                continue
+            t = clean_title(html_mod.unescape(title.group(1)))
+            if re.search(r"[\u0600-\u06FF]", t):
+                out[slug.group(1)] = t
+    return out
+
+
 def vox_detail(slug: str) -> dict:
     h = http_text(f"{VOX}/movies/{slug}", timeout=40, retries=1)
     out = {}
@@ -372,6 +389,7 @@ def build() -> dict:
 
     # 2) VOX (تأكيد السلسلة + تفاصيل ما لا يوجد عند muvi)
     vox_seen = set()
+    vox_slug = {}
     vox_only = []
     for path in ("whatson", "comingsoon"):
         try:
@@ -382,6 +400,7 @@ def build() -> dict:
                 if not k:
                     continue
                 vox_seen.add(k)
+                vox_slug[k] = row["slug"]
                 url = f"{VOX}/movies/{row['slug']}#showtimes"
                 if k in records:
                     records[k]["chains"].add("vox")
@@ -444,6 +463,27 @@ def build() -> dict:
                 a["genres"] = b["genres"]
             ok.append("merge")
 
+    # 2.7) عناوين عربية حقيقية من VOX العربية
+    try:
+        ar_titles = vox_ar_titles()
+        n_ar = 0
+        for k, rec in records.items():
+            slug = vox_slug.get(k)
+            ar = ar_titles.get(slug) if slug else None
+            if not ar:
+                for cid, url in rec["urls"].items():
+                    m = re.search(r"/movies/([a-z0-9-]+)", url or "")
+                    if cid == "vox" and m and ar_titles.get(m.group(1)):
+                        ar = ar_titles[m.group(1)]
+                        break
+            if ar:
+                rec["ar_title"] = ar
+                n_ar += 1
+        if ar_titles:
+            ok.append(f"vox-ar({n_ar})")
+    except Exception as exc:  # noqa: BLE001
+        print(f"   !! vox ar: {type(exc).__name__}", file=sys.stderr)
+
     # 3) TMDB — إثراء عربي (لا يضيف عنوانًا غير مؤكد في السلاسل)
     try:
         tmdb = []
@@ -486,7 +526,8 @@ def build() -> dict:
         prev = existing.get(k) or {}
         if prev:
             matched_old.add(id(prev))
-        title = prev.get("t") or (rec["tmdb"] or {}).get("title") or rec["title"]
+        prev_ar = prev.get("t") if re.search(r"[\u0600-\u06FF]", str(prev.get("t") or "")) else ""
+        title = prev_ar or rec.get("ar_title") or (rec["tmdb"] or {}).get("title") or rec["title"]
         en = prev.get("en") or rec["en"] or rec["title"]
         date = rec.get("date") or prev.get("date", "")
         if date:
