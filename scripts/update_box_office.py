@@ -528,6 +528,7 @@ def build() -> dict:
             matched_old.add(id(prev))
         prev_ar = prev.get("t") if re.search(r"[\u0600-\u06FF]", str(prev.get("t") or "")) else ""
         title = prev_ar or rec.get("ar_title") or (rec["tmdb"] or {}).get("title") or rec["title"]
+        title = re.sub(r"\s*[\(\[]\s*(?:إعادة\s*إصدار|اعادة\s*اصدار|إعادة\s*عرض|مدبلج|دبلجة)\s*[\)\]]", "", title).strip()
         en = prev.get("en") or rec["en"] or rec["title"]
         date = rec.get("date") or prev.get("date", "")
         if date:
