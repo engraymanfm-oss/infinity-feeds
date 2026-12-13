@@ -1300,6 +1300,16 @@ def main() -> int:
         except Exception as exc:                                # noqa: BLE001
             print(f"   !! بيانات الزبدة تعذّرت: {type(exc).__name__}: {exc}", file=sys.stderr)
 
+    # شباك التذاكر السعودي: data/box-office.json يتحدث كل 3 ساعات مع دورة الأخبار
+    # (muvi + VOX + TMDB region=SA). فشله لا يوقف الدورة ولا يمسح الملف السابق.
+    if SECTION in ("all", "anime_movies", "boxoffice"):
+        try:
+            import subprocess
+            subprocess.run([sys.executable, str(HERE / "update_box_office.py")],
+                           check=False, timeout=900)
+        except Exception as exc:                                # noqa: BLE001
+            print(f"   !! شباك التذاكر تعذّر: {type(exc).__name__}: {exc}", file=sys.stderr)
+
     # v38: ترجمة إنجليزية بالذكاء الاصطناعي للعناوين والنقاط المتجددة.
     # تعمل فقط لو وُجد GEMINI_API_KEY أو GROQ_API_KEY أو OPENAI_API_KEY في البيئة،
     # وبلا مفتاح تطبع سطرًا وتنتهي — الدورة لا تتأثر.
