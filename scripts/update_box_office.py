@@ -581,6 +581,14 @@ def build() -> dict:
         elif not chain_ok:
             items.append({**prev, "_o": 0})
 
+    # قاعدة المنصة: لا بطاقة بلا بوستر — العنصر الذي لا صورة له لا يُعرض أصلًا،
+    # فلا نحسبه في أعداد «يُعرض الآن» و«قريبًا».
+    with_img = [x for x in items if x.get("img")]
+    no_img = len(items) - len(with_img)
+    if no_img:
+        print(f"   · عناوين بلا بوستر (لا تُدرج): {no_img}")
+    items = with_img
+
     # حارس أخير ضد تكرار نفس الفيلم بتهجئتين
     uniq = []
     for x in items:
