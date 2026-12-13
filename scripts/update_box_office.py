@@ -649,19 +649,8 @@ def main() -> int:
         return 0
     OUT.parent.mkdir(parents=True, exist_ok=True)
     txt = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    before = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
-    # الحقول الزمنية تتغير كل دورة؛ نقارن المحتوى بلا طابع الوقت لتفادي كوميتات فارغة
-    def strip_stamp(o):
-        return {k: v for k, v in o.items()
-                if k not in ("updated", "updatedAt", "updatedDate", "updatedTime", "updatedTs", "source")}
-    if before:
-        try:
-            same = strip_stamp(json.loads(before)) == strip_stamp(data)
-        except Exception:  # noqa: BLE001
-            same = False
-        if same:
-            print(f"box-office: لا تغيير في القوائم · {len(data['items'])} عنوانًا · {data['updated']}")
-            return 0
+    # يُكتب كل دورة: حقول التحقق (updatedAt/updatedTime) يجب أن تعكس وقت الفحص الحقيقي
+    # حتى لو لم تتغيّر القوائم، وإلا بقي «تحقق» على وقت قديم ساعات.
     OUT.write_text(txt, encoding="utf-8")
     now_n = sum(1 for x in data["items"] if x.get("st") == "now")
     soon_n = len(data["items"]) - now_n
