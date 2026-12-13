@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""يصدّر من state.html الملفين الذين تقرأهما المنصة:
+"""يصدّر من state.html الملف الذي تقرأه المنصة:
 
     data/news.json    {"at":..., "curated":{...}, "snapshot":{...}}
-    data/barca.json   {"card":..., "fixtures":[...], "results":[...], ...}
+
+data/barca.json لا يُكتب هنا: يتولاه workflow «Barca Live» كل 15 دقيقة من ESPN،
+والمنصة تقرأ الأخبار الحية من /api/live-sport. كتابته من دورة الأخبار كانت تجعله
+يتعارض مع كوميت Barca Live (CONFLICT in data/barca.json) فتفشل تشغيلات News Feeds.
 
 لا يلمس الشبكة ولا يغيّر شيئًا: قراءة وتحويل فقط. exit 0 دائمًا إلا لو state.html تالف.
 """
@@ -45,9 +48,9 @@ def main() -> int:
     at = m.group(1) if m else ""
     changed += write("news.json", {"at": at, "curated": curated})
     changed += write("news-snapshot.json", {"at": at, "snapshot": snapshot})
-    changed += write("barca.json", block("BARCA_DATA"))
+    # barca.json ملك Barca Live — لا نكتبه هنا حتى لا يتعارض الرفعان.
     total = sum(len(v or []) for v in curated.values())
-    print(f"export: news {len(curated)} keys / {total} items · barca ok · changed={changed}")
+    print(f"export: news {len(curated)} keys / {total} items · changed={changed}")
     return 0
 
 
