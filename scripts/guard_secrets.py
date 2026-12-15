@@ -14,6 +14,7 @@
 # النطاق: ملفات الكود والإعداد والوثائق. البيانات المسحوبة من الشبكة (data/)
 # مستثناة من فحص الأنماط لأنها نصّ خارجي قد يذكر بريدًا أو كلمة شبيهة بمفتاح،
 # لكنها ليست قيمة سرّية نملكها.
+import os
 import re
 import subprocess
 import sys
@@ -25,7 +26,8 @@ CODE_SUFFIXES = ('.py', '.yml', '.yaml', '.json.md', '.md', '.html', '.js', '.mj
 SCRIPT_CODE_SUFFIXES = ('.py', '.yml', '.yaml', '.sh', '.md', '.txt')
 
 SECRET_PATTERNS = [
-    (re.compile(r'service_role', re.I), 'service_role'),
+    # اسم الدور في GRANT ليس سرًّا؛ السرّ هو مفتاح service_role نفسه (JWT أو قيمة طويلة)
+    (re.compile(r'service_role\s*(?:key|jwt|token)?\s*[:=]\s*[\'\"]?(eyJ[A-Za-z0-9_\-]{10,}|[A-Za-z0-9_\-]{32,})', re.I), 'service_role key'),
     (re.compile(r'sb_secret_[A-Za-z0-9_\-]{8,}'), 'sb_secret_'),
     (re.compile(r'\beyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}'), 'JWT'),
     (re.compile(r'\bsk-[A-Za-z0-9]{20,}'), 'sk- API key'),
@@ -67,7 +69,10 @@ def main():
         files = [f for f in git('ls-files').split('\n') if f.strip()]
 
     problems = []
+    me = os.path.basename(__file__)
     for f in files:
+        if os.path.basename(f) == me:
+            continue          # الحارس نفسه يحمل أنماط المنع كنصّ
         if DENY_PATH.search(f):
             problems.append('%s → ملف مفتاح/بيئة' % f)
             continue
