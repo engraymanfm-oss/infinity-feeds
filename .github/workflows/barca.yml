@@ -34,14 +34,28 @@ jobs:
           git add data/barca.json
           if git diff --cached --quiet; then
             echo "لا تغييرات — لا كوميت"
-          else
-            git commit -m "barca: تحديث حي من ESPN [skip ci]"
-            for i in 1 2 3; do
-              git rebase --quit 2>/dev/null || true
-              if git pull --rebase --autostash -q origin main && git push; then
-                echo "تم الرفع من المحاولة $i"; exit 0
-              fi
-              sleep 15
-            done
-            exit 1
+            exit 0
           fi
+          git commit -m "barca: تحديث حي من ESPN [skip ci]"
+          # News Feeds قد يرفع نسخته من barca.json أثناء تشغيلنا. على التعارض نأخذ
+          # نسختنا (الأحدث حيًّا) ونكمل، ونلغي الريبيس بـ --abort لا --quit.
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash -q origin main; then
+              if git push; then
+                echo "تم الرفع من المحاولة $i"
+                exit 0
+              fi
+            elif [ "$(git diff --name-only --diff-filter=U 2>/dev/null | sort | tr '\n' ' ')" = "data/barca.json " ]; then
+              echo "تعارض في data/barca.json — نأخذ نسختنا الحية"
+              git checkout --theirs -- data/barca.json
+              git add -- data/barca.json
+              GIT_EDITOR=true git rebase --continue || GIT_EDITOR=true git rebase --skip || true
+              if git push; then
+                echo "تم الرفع بعد حل تعارض barca.json (المحاولة $i)"
+                exit 0
+              fi
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep 15
+          done
+          exit 1
