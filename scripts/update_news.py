@@ -1103,6 +1103,32 @@ def source_health() -> None:
     print(f"   · مراجع التحقق: {ok} استجابت الآن", file=sys.stderr)
 
 
+def apply_results(curated: dict, snapshot: dict, results: dict, feeds: dict) -> list[str]:
+    """يكتب نتائج الخلاصات في CURATED وSNAPSHOT، ويرجع الخلاصات التي بقيت بلا CURATED.
+
+    "لا نبتكر قسمًا" تعني ألا ننشئ مفتاحًا لا وجود له في بيانات الصفحة؛ والوجود
+    يشمل CURATED أو SNAPSHOT أو المفاتيح المعلنة صراحةً في NEW_DECLARED_KEYS.
+    سابقًا كان المفتاح الموجود في SNAPSHOT وحده (RT · ARAB · NINE5 · ANDR · XDA ·
+    MALN) لا يُكتب له CURATED أبدًا، فيظهر 0 curated في كل دورة رغم امتلاء
+    snapshot — وهذا سبب الست خلاصات الفارغة.
+    """
+    for key, items in results.items():
+        cum = key in CUMULATIVE_KEYS
+        known = key in curated or key in snapshot or key in NEW_DECLARED_KEYS
+        if not known:
+            continue
+        curated[key] = shape(merge(curated.get(key, []), items, MAX_CUR,
+                                   CUM_KEEP_DAYS if cum else KEEP_DAYS), True)
+        snapshot[key] = shape(merge(snapshot.get(key, []), items,
+                                    CUM_MAX_SNAP if cum else MAX_SNAP,
+                                    CUM_KEEP_DAYS if cum else KEEP_DAYS), True)
+
+    # حرس: أي خلاصة في الصفحة معها عناصر في snapshot وبلا شيء في CURATED تُطبع
+    # صراحةً — كان هذا العيب يمرّ صامتًا في السجل.
+    return sorted(k for k, v in snapshot.items()
+                  if (v or []) and not (curated.get(k) or []) and k in feeds)
+
+
 SECTION = chosen_section()
 
 
@@ -1182,16 +1208,9 @@ def main() -> int:
             return 1
         print(f"   · قسم {SECTION}: تُكمل بقية خطوات القسم بلا أخبار", file=sys.stderr)
 
-    for key, items in results.items():
-        # never invent a section: refresh keys that already exist in the page data
-        cum = key in CUMULATIVE_KEYS
-        if key in curated or key in NEW_DECLARED_KEYS:
-            curated[key] = shape(merge(curated.get(key, []), items, MAX_CUR,
-                                       CUM_KEEP_DAYS if cum else KEEP_DAYS), True)
-        if key in snapshot or key in NEW_DECLARED_KEYS:
-            snapshot[key] = shape(merge(snapshot.get(key, []), items,
-                                        CUM_MAX_SNAP if cum else MAX_SNAP,
-                                        CUM_KEEP_DAYS if cum else KEEP_DAYS), True)
+    empty_cur = apply_results(curated, snapshot, results, feeds)
+    if empty_cur:
+        print("   !! خلاصات بلا CURATED: " + " · ".join(empty_cur), file=sys.stderr)
 
     # كل عنوان أو ملخص غير عربي (The Verge · IGN · Variety · ANN · MALN · 9to5Mac …)
     # يُترجم إلى العربية قبل الكتابة، بكاش محلي يمنع تكرار الترجمة.
