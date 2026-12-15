@@ -34,6 +34,9 @@ jobs:
     timeout-minutes: 45
     env:
       SECTION: ${{ github.event.inputs.section || 'all' }}
+      # شباك التذاكر (scripts/update_box_office.py يُستدعى من الدورة) يحتاج مفتاح TMDB
+      # لإثراء الأفلام بالعربية (region=SA). بدونه كان يسقط بلا عنوان/ملخص عربي.
+      TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -54,14 +57,29 @@ jobs:
           git add -A
           if git diff --cached --quiet; then
             echo "لا تغييرات — لا كوميت"
-          else
-            git commit -m "feeds($SECTION): تحديث الأخبار والكتالوجات [skip ci]"
-            for i in 1 2 3; do
-              git rebase --quit 2>/dev/null || true
-              if git pull --rebase --autostash -q origin main && git push; then
-                echo "تم الرفع من المحاولة $i"; exit 0
-              fi
-              sleep 20
-            done
-            exit 1
+            exit 0
           fi
+          git commit -m "feeds($SECTION): تحديث الأخبار والكتالوجات [skip ci]"
+          # Barca Live يكتب data/barca.json كل 15 دقيقة، فقد يتزامن معنا ويحدث تعارض.
+          # على التعارض: نتخلى عن نسختنا من barca.json لصالح نسخة origin (الأحدث حيًّا)
+          # ونكمل، ولا نترك المستودع في حالة تعارض (git rebase --abort لا --quit).
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash -q origin main; then
+              if git push; then
+                echo "تم الرفع من المحاولة $i"
+                exit 0
+              fi
+            elif [ "$(git diff --name-only --diff-filter=U 2>/dev/null | sort | tr '\n' ' ')" = "data/barca.json " ]; then
+              echo "تعارض في data/barca.json فقط — نأخذ نسخة origin من Barca Live"
+              git checkout --ours -- data/barca.json
+              git add -- data/barca.json
+              GIT_EDITOR=true git rebase --continue || GIT_EDITOR=true git rebase --skip || true
+              if git push; then
+                echo "تم الرفع بعد حل تعارض barca.json لصالح Barca Live (المحاولة $i)"
+                exit 0
+              fi
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep 20
+          done
+          exit 1
