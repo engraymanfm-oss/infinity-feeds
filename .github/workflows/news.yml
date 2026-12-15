@@ -35,7 +35,7 @@ jobs:
     env:
       SECTION: ${{ github.event.inputs.section || 'all' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 1
       - uses: actions/setup-python@v7
