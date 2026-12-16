@@ -1,6 +1,6 @@
 {
  "fixtures": {
-  "updated": "16/12 19:09 بتوقيت الرياض",
+  "updated": "16/12 22:16 بتوقيت الرياض",
   "src": "ESPN + يلا كورة (https://www.yallakora.com/matches-center)",
   "leagues": [
    {
@@ -107,32 +107,8 @@
    },
    {
     "n": "الدوري السعودي (روشن)",
-    "round": "16–18 ديسمبر",
+    "round": "17–18 ديسمبر",
     "fx": [
-     [
-      "2026-12-16T17:30",
-      "Al Fateh",
-      "Al Kholood",
-      1,
-      1,
-      "مباشر · 79'"
-     ],
-     [
-      "2026-12-16T17:45",
-      "Al Shabab",
-      "Neom SC",
-      1,
-      1,
-      "مباشر · 63'"
-     ],
-     [
-      "2026-12-16T19:00",
-      "Al Fayha",
-      "Al Nassr",
-      0,
-      1,
-      "مباشر · 9'"
-     ],
      [
       "2026-12-17T17:45",
       "Al Riyadh",
@@ -318,8 +294,29 @@
    },
    {
     "n": "الدوري السعودي (روشن)",
-    "round": "10–15 ديسمبر",
+    "round": "10–16 ديسمبر",
     "fx": [
+     [
+      "2026-12-16T19:00",
+      "Al Fayha",
+      "Al Nassr",
+      2,
+      4
+     ],
+     [
+      "2026-12-16T17:45",
+      "Al Shabab",
+      "Neom SC",
+      4,
+      2
+     ],
+     [
+      "2026-12-16T17:30",
+      "Al Fateh",
+      "Al Kholood",
+      1,
+      2
+     ],
      [
       "2026-12-15T20:00",
       "Al Ahli",
@@ -463,7 +460,7 @@
   "note": "المصادر: ESPN للقادمة والمباشرة والنتائج، ويلا كورة لمركز المباريات بالعربي. المواعيد بتوقيت الرياض."
  },
  "yalla": {
-  "updated": "16/12 19:09 بتوقيت الرياض",
+  "updated": "16/12 22:16 بتوقيت الرياض",
   "src": "https://www.yallakora.com/matches-center",
   "leagues": [
    {
@@ -475,9 +472,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/Almokawloon2018_7_24_13_31.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2024/7/3/modern-12024_7_3_22_17.jpg",
       "t": "18:00",
-      "s": "1-0",
-      "st": "soon",
-      "ch": "ON Sport الأسبوع الحادي عشر استراحة",
+      "s": "1-3",
+      "st": "finished",
+      "ch": "ON Sport الأسبوع الحادي عشر انتهت",
       "u": "https://www.yallakora.com/egyptian-league/3031/match/112132/%d8%a7%d9%84%d9%85%d9%82%d8%a7%d9%88%d9%84%d9%88%d9%86-%d8%a7%d9%84%d8%b9%d8%b1%d8%a8-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d8%a8%d9%88%d8%b1%d8%aa-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a#MC_MatcheDetails"
      },
      {
@@ -486,9 +483,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/8/5/enppi%20-%20sharkia12026_8_5_15_41.webp",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2020/12/17/TalaeaElgaish2020_12_17_17_56.jpg",
       "t": "21:00",
-      "s": "",
-      "st": "soon",
-      "ch": "ON Sport MAX الأسبوع الحادي عشر لم تبدأ",
+      "s": "0-0",
+      "st": "live",
+      "ch": "ON Sport MAX الأسبوع الحادي عشر الشوط الأول",
       "u": "https://www.yallakora.com/egyptian-league/3031/match/112133/%d9%86%d8%a7%d8%af%d9%8a-%d8%a7%d9%84%d8%b4%d8%b1%d9%82%d9%8a%d8%a9-%d8%a5%d9%86%d8%a8%d9%8a-%d8%b7%d9%84%d8%a7%d8%a6%d8%b9-%d8%a7%d9%84%d8%ac%d9%8a%d8%b4-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a#MC_MatcheDetails"
      },
      {
@@ -497,9 +494,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/elmasry2018_7_24_13_30.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2024/9/11/ghazel12024_9_11_21_58.jpg",
       "t": "21:00",
-      "s": "",
-      "st": "soon",
-      "ch": "ON Sport الأسبوع الحادي عشر لم تبدأ",
+      "s": "0-0",
+      "st": "live",
+      "ch": "ON Sport الأسبوع الحادي عشر الشوط الأول",
       "u": "https://www.yallakora.com/egyptian-league/3031/match/112134/%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a-%d8%ba%d8%b2%d9%84-%d8%a7%d9%84%d9%85%d8%ad%d9%84%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a#MC_MatcheDetails"
      }
     ]
@@ -513,9 +510,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/PSG2018_7_29_17_12.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/8/18/Mamelodi2018_8_18_23_12.jpg",
       "t": "19:00",
-      "s": "0-0",
-      "st": "live",
-      "ch": "beIN SPORTS 1 النهائي الشوط الأول",
+      "s": "2-0",
+      "st": "finished",
+      "ch": "beIN SPORTS 1 النهائي انتهت",
       "u": "https://www.yallakora.com/fifa-intercontinental-cup/3059/match/115231/%d8%a8%d8%a7%d8%b1%d9%8a%d8%b3-%d8%b3%d8%a7%d9%86-%d8%ac%d9%8a%d8%b1%d9%85%d8%a7%d9%86-%d9%85%d8%a7%d9%85%d9%8a%d9%84%d9%88%d8%af%d9%8a-%d8%b5%d9%86%d8%af%d8%a7%d9%88%d9%86%d8%b2-%d9%83%d8%a3%d8%b3-%d8%a5%d9%86%d8%aa%d8%b1%d9%83%d9%88%d9%86%d8%aa%d9%8a%d9%86%d9%86%d8%aa%d8%a7%d9%84#MC_MatcheDetails"
      }
     ]
@@ -529,9 +526,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/12/9/Brasil%20Volei%20Clube12026_12_9_17_30.webp",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2024/12/3/Foolad-Sirjan12024_12_3_0_8.jpg",
       "t": "18:00",
-      "s": "1-1",
-      "st": "live",
-      "ch": "الجولة الثانية مباشر",
+      "s": "1-3",
+      "st": "finished",
+      "ch": "الجولة الثانية انتهت",
       "u": "https://www.yallakora.com/fivb-volleyball-mens-club-world-championship/3076/match/115180/%d9%81%d9%88%d9%84%d9%8a-%d8%b1%d9%8a%d9%86%d8%a7%d8%aa%d8%a7-%d9%81%d9%88%d9%84%d8%a7%d8%af-%d8%b3%d9%8a%d8%b1%da%86%d8%a7%d9%86-%d8%a8%d8%b7%d9%88%d9%84%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%85-%d9%84%d9%84%d8%a3%d9%86%d8%af%d9%8a%d8%a9-%d9%84%d9%84%d9%83%d8%b1%d8%a9-%d8%a7%d9%84%d8%b7%d8%a7%d8%a6%d8%b1%d8%a9-%d9%84%d9%84%d8%b1%d8%ac%d8%a7%d9%84#MC_MatcheDetails"
      },
      {
@@ -540,9 +537,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/12/9/Bhayangkara12026_12_9_17_7.webp",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2024/12/3/Sada-Cruzeiro12024_12_3_0_25.jpg",
       "t": "19:00",
-      "s": "",
-      "st": "soon",
-      "ch": "الجولة الثانية لم تبدأ",
+      "s": "0-3",
+      "st": "finished",
+      "ch": "الجولة الثانية انتهت",
       "u": "https://www.yallakora.com/fivb-volleyball-mens-club-world-championship/3076/match/115182/%d8%ac%d8%a7%d9%83%d8%b1%d8%aa%d8%a7-%d8%a8%d9%87%d8%a7%d9%8a%d8%a7%d9%86%d9%83%d8%a7%d8%b1%d8%a7-%d8%b3%d8%a7%d8%af%d8%a7-%d9%83%d8%b1%d9%88%d8%b2%d9%8a%d8%b1%d9%88-%d9%81%d9%88%d9%84%d9%8a-%d8%a8%d8%b7%d9%88%d9%84%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%85-%d9%84%d9%84%d8%a3%d9%86%d8%af%d9%8a%d8%a9-%d9%84%d9%84%d9%83%d8%b1%d8%a9-%d8%a7%d9%84%d8%b7%d8%a7%d8%a6%d8%b1%d8%a9-%d9%84%d9%84%d8%b1%d8%ac%d8%a7%d9%84#MC_MatcheDetails"
      },
      {
@@ -552,8 +549,8 @@
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/12/9/Z%C4%B0RAAT%20BANKKART2026_12_9_17_49.webp",
       "t": "21:30",
       "s": "",
-      "st": "live",
-      "ch": "الجولة الثانية مباشر",
+      "st": "soon",
+      "ch": "الجولة الثانية لم تبدأ",
       "u": "https://www.yallakora.com/fivb-volleyball-mens-club-world-championship/3076/match/115181/%d9%88%d8%a7%d8%b1%d8%aa%d8%a7-%d8%b2%d8%a7%d9%81%d9%8a%d8%b1%d8%aa%d8%b4%d9%8a-%d8%b2%d8%b1%d8%a7%d8%b9%d8%a7%d8%aa-%d8%a8%d9%86%d9%83-%d9%83%d8%a7%d8%b1%d8%aa-%d8%a8%d8%b7%d9%88%d9%84%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%85-%d9%84%d9%84%d8%a3%d9%86%d8%af%d9%8a%d8%a9-%d9%84%d9%84%d9%83%d8%b1%d8%a9-%d8%a7%d9%84%d8%b7%d8%a7%d8%a6%d8%b1%d8%a9-%d9%84%d9%84%d8%b1%d8%ac%d8%a7%d9%84#MC_MatcheDetails"
      },
      {
@@ -578,9 +575,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2015/12/17/escudo-reus-rf_482242015_12_17_21_23.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/RealSociedad2018_7_29_14_56.jpg",
       "t": "21:00",
-      "s": "",
-      "st": "soon",
-      "ch": "Shahid دور الـ 32 لم تبدأ",
+      "s": "0-0",
+      "st": "live",
+      "ch": "Shahid دور الـ 32 الشوط الأول",
       "u": "https://www.yallakora.com/copa-del-rey/3073/match/115156/%d8%b1%d9%8a%d9%88%d8%b3-%d8%af%d9%8a%d8%a8%d9%88%d8%b1%d8%aa%d9%8a%d9%88-%d8%b1%d9%8a%d8%a7%d9%84-%d8%b3%d9%88%d8%b3%d9%8a%d8%af%d8%a7%d8%af-%d9%83%d8%a3%d8%b3-%d9%85%d9%84%d9%83-%d8%a3%d8%b3%d8%a8%d8%a7%d9%86%d9%8a%d8%a7#MC_MatcheDetails"
      },
      {
@@ -675,9 +672,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2023/2/3/fath12023_2_3_16_33.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2025/9/25/Al_Kholood_Club12025_9_25_0_22.webp",
       "t": "17:30",
-      "s": "1-1",
-      "st": "live",
-      "ch": "ثمانية 1 الأسبوع السادس عشر الشوط الثاني",
+      "s": "1-2",
+      "st": "finished",
+      "ch": "ثمانية 1 الأسبوع السادس عشر انتهت",
       "u": "https://www.yallakora.com/ksa-league/3040/match/115190/%d8%a7%d9%84%d9%81%d8%aa%d8%ad-%d8%a7%d9%84%d8%ae%d9%84%d9%88%d8%af-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a#MC_MatcheDetails"
      },
      {
@@ -686,9 +683,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2023/7/29/331774651_1362804437889036_4103221782658863338_n2023_7_29_22_41.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2024/7/21/neom2024_7_21_16_52.jpg",
       "t": "17:45",
-      "s": "0-1",
-      "st": "live",
-      "ch": "ثمانية 2 الأسبوع السادس عشر الشوط الثاني",
+      "s": "4-2",
+      "st": "finished",
+      "ch": "ثمانية 2 الأسبوع السادس عشر انتهت",
       "u": "https://www.yallakora.com/ksa-league/3040/match/115191/%d8%a7%d9%84%d8%b4%d8%a8%d8%a7%d8%a8-%d9%86%d8%a7%d8%af%d9%8a-%d9%86%d9%8a%d9%88%d9%85-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a#MC_MatcheDetails"
      },
      {
@@ -697,9 +694,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/9/7/AlFayha2021_9_7_17_37.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2025/5/19/xdDArNPC_400x4002025_5_19_22_38.webp",
       "t": "19:00",
-      "s": "0-0",
-      "st": "live",
-      "ch": "ثمانية 1 الأسبوع السادس عشر الشوط الأول",
+      "s": "2-4",
+      "st": "finished",
+      "ch": "ثمانية 1 الأسبوع السادس عشر انتهت",
       "u": "https://www.yallakora.com/ksa-league/3040/match/115192/%d8%a7%d9%84%d9%81%d9%8a%d8%ad%d8%a7%d8%a1-%d8%a7%d9%84%d9%86%d8%b5%d8%b1-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a#MC_MatcheDetails"
      }
     ]
