@@ -55,6 +55,9 @@ jobs:
           git config user.name "infinity-feeds-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A
+          # حارس الأسرار (2026-12-15): هذا مستودع عام، وgit add -A يشمل أي ملف تكتبه الدورة.
+          # الفحص قبل الكوميت لا بعده: ما يُدفع مرة يبقى في التاريخ وفي العلن.
+          python3 scripts/guard_secrets.py --staged
           if git diff --cached --quiet; then
             echo "لا تغييرات — لا كوميت"
             exit 0

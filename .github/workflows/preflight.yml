@@ -1,0 +1,63 @@
+name: Preflight · Feeds
+
+# بوابة الجودة لمستودع يكتب نفسه كل 15 دقيقة (2026-12-15).
+# قبل هذا: لا اختبارات ولا تحقق قبل الدفع إطلاقًا في مستودع **عام** — أي خطأ صياغة
+# في سكربت أو سرّ يدخل الكوميت يُنشر للعالم ثم يبقى في التاريخ.
+#
+# الفحوصات: حارس الأسرار/البريد · صياغة كل سكربتات Python · صلاحية ملفات JSON ·
+# بقاء كل Actions مثبّتة بـcommit SHA كامل (لا وسوم متحركة).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preflight-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: أسرار · صياغة · JSON · تثبيت Actions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+
+      - name: حارس الأسرار والبريد
+        run: python3 scripts/guard_secrets.py
+
+      - name: صياغة كل سكربتات Python
+        run: |
+          fail=0
+          for f in scripts/*.py; do
+            python3 -m py_compile "$f" || fail=$((fail+1))
+          done
+          echo "سكربتات بصياغة خاطئة: $fail"
+          test "$fail" -eq 0
+
+      - name: صلاحية ملفات JSON
+        run: |
+          fail=0
+          for f in data/*.json scripts/*.json; do
+            [ -e "$f" ] || continue
+            python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f" || { echo "JSON غير صالح: $f"; fail=$((fail+1)); }
+          done
+          echo "ملفات JSON غير صالحة: $fail"
+          test "$fail" -eq 0
+
+      - name: كل Actions مثبّتة بـSHA كامل
+        run: |
+          if grep -nE 'uses:\s*[^#]*@(v[0-9]|main|master)\b' .github/workflows/*.yml; then
+            echo "::error::action غير مثبّت بـSHA كامل"; exit 1
+          fi
+          echo "كل Actions مثبّتة بالـSHA ✓"
