@@ -14,6 +14,7 @@
 # النطاق: ملفات الكود والإعداد والوثائق. البيانات المسحوبة من الشبكة (data/)
 # مستثناة من فحص الأنماط لأنها نصّ خارجي قد يذكر بريدًا أو كلمة شبيهة بمفتاح،
 # لكنها ليست قيمة سرّية نملكها.
+import base64
 import os
 import re
 import subprocess
@@ -37,12 +38,15 @@ SECRET_PATTERNS = [
     (re.compile(r'-----BEGIN (RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----'), 'private key'),
 ]
 
-FORBIDDEN_EMAILS = [
-    'engr.ayman.f.m@gmail.com',    # البريد الشخصي — ممنوع نشره
-    'eng.off.infinity@gmail.com',  # بريد المشروع مكتوبًا خطأً
-    'eng.ayman.fm@gmail.com',
-    'eng.raymanfm@',
+# أنماط البريد الممنوعة، مُرمَّزة بـbase64 حتى لا يظهر أي بريد شخصي كنصّ صريح
+# داخل مستودع عام (الحارس نفسه يُقرأ من GitHub). تُفكّ وقت التشغيل وتُستخدم كما هي.
+FORBIDDEN_EMAILS_B64 = [
+    'ZW5nci5heW1hbi5mLm1AZ21haWwuY29t',  # البريد الشخصي — ممنوع نشره
+    'ZW5nLm9mZi5pbmZpbml0eUBnbWFpbC5jb20=',  # بريد المشروع مكتوبًا خطأً
+    'ZW5nLmF5bWFuLmZtQGdtYWlsLmNvbQ==',
+    'ZW5nLnJheW1hbmZtQA==',
 ]
+FORBIDDEN_EMAILS = [base64.b64decode(v).decode('utf-8') for v in FORBIDDEN_EMAILS_B64]
 
 DENY_PATH = re.compile(r'(^|/)(\.env(\..*)?|.*\.(jks|keystore|p12|pfx|pem)|id_rsa|id_ed25519)$', re.I)
 
