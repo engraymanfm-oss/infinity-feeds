@@ -1,0 +1,573 @@
+{
+  "version": 1,
+  "title": "تقارير مستوى الأمان",
+  "updated": "2026-12-18",
+  "updatedAt": "2026-12-18T08:10:00+03:00",
+  "verified": "قياس 2026-12-18 · 04:26Z (07:26 الرياض) بعد دفعة @veo الأمنية، ومحدَّث 05:05Z (08:05 الرياض) بعد تنظيف تاريخ infinity-perfume-lab — ترويسات المواقع الخمسة (curl -I): الست حيّة في الخمسة وnonce جديد في كل طلب. ورؤوس main من GitHub API: dashboard e144c90 · platform 2019eb4 · family e4b9959 · perfume 929793b8 · brain 6f6b0a1 · feeds 274b387 (تحديث الأخبار التالي 65cff81). ودورات Preflight: platform 50223117515 نجحت على 2019eb4 (04:14Z) · feeds 50222973087 نجحت على 274b387 (04:13Z) · brain 50041143416 نجحت على 6f6b0a1 (2026-12-17 11:21Z · 53 ملف اختبار و3,117/3,117 فحصًا · 0 فاشل) · family 49906694807 على 1b4152f · perfume 50227902351 على 929793b8 (18 ديسمبر 04:52–04:56Z · بعد filter-repo) · dashboard 49846531899 على 545285d. واستعلامات Dependabot alerts في الستة تعيد 403 «Resource not accessible by integration» (مفعّلة والقراءة محجوبة)، وأبلغت @veo بتفعيل Dependabot security updates في الستة وSecret/Push protection في العامّين (infinity-feeds وengraymanfm-oss.github.io). وتحصين Supabase (gyufbddujnllmmahysdz) نُفِّذ 07:12–07:20Z: نسخة family_workspaces_bak_20261215 (5,505 صفًا) بـRLS وبلا وصول anon/authenticated · سحب EXECUTE عن anon من ft_admin_list/save/delete وft_sso_list/setpass/remove · استبدال presence_anon_all بقراءة وإدراج مسقوفين (8192 بايت · مفتاح ≤80 · created_at خلال ساعة) · تضييق trees_anon_select على the-infinity-engineer وpayload غير فارغ. وSecret scanning (وزن 5) صار «ناقصًا» بصدق في المستودعات الخمسة الخاصة (غير متاح في الخطة المجانية) حتى يردّ أيمن على استثنائه ⇒ كل منصة 87/92 = 95/100 والمتوسط 95. ونُظِّف تاريخ main في infinity-perfume-lab عبر filter-repo (929793b8): 0 التزامات بالبريد المطبعي eng.off.infinity@gmail.com على main الآن (كانت 9) وحُدِّثت الوسوم v3.16.1–v3.16.5، وبقي التاريخ القديم (وفيه البريد الشخصي) في الفروع القديمة (feat/* · sec/*) والوسوم القديمة (v1.0–v3.2) بانتظار قرار أيمن. لا تعديل على المستودعات الأخرى ولا استعلام على قاعدة البيانات.",
+  "axes": [
+    {
+      "id": "csp",
+      "ar": "CSP كترويسة استجابة",
+      "short": "CSP كترويسة",
+      "w": 8,
+      "sev": "high",
+      "why": "السياسة داخل <meta> تُطبَّق على الصفحة وحدها ولا تعبّر عن frame-ancestors، فبقية المسارات تبقى بلا سياسة. الترويسة تُطبَّق قبل تحميل أي شيء وتغطي كل مسار.",
+      "how": "ضع السياسة كترويسة واحدة من functions/_middleware.js (nonce لكل استجابة) أو بقاعدة /* واحدة في _headers. لا تكرّر قاعدة /* لأن Pages يُبقي آخر كتلة لنفس المسار ويُسقط ما قبلها.",
+      "files": [
+        "_headers",
+        "functions/_middleware.js"
+      ],
+      "verify": "curl -sI https://<site>/ | grep -i content-security-policy"
+    },
+    {
+      "id": "cspStrict",
+      "ar": "script-src بلا 'unsafe-inline' (nonce)",
+      "short": "CSP صارمة (nonce)",
+      "w": 9,
+      "sev": "critical",
+      "why": "مع 'unsafe-inline' في script-src تصبح CSP بلا أثر ضد XSS المضمّن: أي حقن سكربت في الصفحة يُنفّذ. nonce لكل استجابة يُغلق هذا الباب دون تجزئات تنكسر مع كل تعديل.",
+      "how": "وسيط يولّد nonce عشوائيًا لكل استجابة HTML ويحقنه في كل وسم script ويضع الترويسة نفسها؛ تُزال نسخة <meta> من الاستجابة الحيّة وتبقى للـAPK الأوفلاين. حافظ على تطابق السياسة مع <meta> عبر scripts/gen_csp.py.",
+      "files": [
+        "functions/_middleware.js",
+        "scripts/gen_csp.py",
+        "test/v84-csp-nonce.mjs"
+      ],
+      "verify": "curl -sI https://<site>/ | grep -o \"script-src[^;]*\""
+    },
+    {
+      "id": "hsts",
+      "ar": "HSTS سنة كاملة + includeSubDomains",
+      "short": "HSTS",
+      "w": 6,
+      "sev": "high",
+      "why": "بدون HSTS يبقى أول طلب قابلًا للهبوط إلى http على شبكة مفتوحة، فيُسرق التوكن أو الجلسة قبل التحويل.",
+      "how": "أضف Strict-Transport-Security: max-age=31536000; includeSubDomains داخل قاعدة /* الوحيدة في _headers أو في ترويسات الوسيط.",
+      "files": [
+        "_headers",
+        "functions/_middleware.js"
+      ],
+      "verify": "curl -sI https://<site>/ | grep -i strict-transport"
+    },
+    {
+      "id": "xfo",
+      "ar": "X-Frame-Options: DENY",
+      "short": "X-Frame-Options",
+      "w": 5,
+      "sev": "medium",
+      "why": "بدونه يمكن تأطير المنصة داخل موقع آخر وتضليل المستخدم للنقر على أزرار حقيقية (clickjacking) — خصوصًا أزرار الحفظ والمزامنة.",
+      "how": "X-Frame-Options: DENY (ويلتزم معه frame-ancestors 'none' في CSP) على كل المسارات.",
+      "files": [
+        "_headers",
+        "functions/_middleware.js"
+      ],
+      "verify": "curl -sI https://<site>/ | grep -i x-frame"
+    },
+    {
+      "id": "nosniff",
+      "ar": "X-Content-Type-Options: nosniff",
+      "short": "nosniff",
+      "w": 3,
+      "sev": "low",
+      "why": "يمنع المتصفح من تخمين نوع الملف، فلا يُفسَّر ملف مرفوع أو SVG على أنه سكربت قابل للتنفيذ.",
+      "how": "X-Content-Type-Options: nosniff في قاعدة /*.",
+      "files": [
+        "_headers",
+        "functions/_middleware.js"
+      ],
+      "verify": "curl -sI https://<site>/ | grep -i x-content-type"
+    },
+    {
+      "id": "referrer",
+      "ar": "Referrer-Policy: no-referrer",
+      "short": "Referrer",
+      "w": 4,
+      "sev": "low",
+      "why": "strict-origin-when-cross-origin يرسل أصل المنصة إلى كل موقع خارجي (صور ومزوّدو ذكاء)؛ no-referrer يقطع ذلك تمامًا.",
+      "how": "Referrer-Policy: no-referrer في قاعدة /* — مع مراعاة أن تسجيل الدخول بقوقل لا يحتاج مُحيلًا.",
+      "files": [
+        "_headers",
+        "functions/_middleware.js"
+      ],
+      "verify": "curl -sI https://<site>/ | grep -i referrer"
+    },
+    {
+      "id": "perms",
+      "ar": "Permissions-Policy مقيدة",
+      "short": "Permissions",
+      "w": 3,
+      "sev": "low",
+      "why": "تمنع أي سكربت (أو إطار) من طلب الكاميرا والموقع والدفع، وتُبقي المايك في الأصل نفسه فقط للمحادثة المباشرة.",
+      "how": "Permissions-Policy: geolocation=(), camera=(), microphone=(self), payment=(), usb=(), serial=(), bluetooth=(), display-capture=()",
+      "files": [
+        "_headers",
+        "functions/_middleware.js"
+      ],
+      "verify": "curl -sI https://<site>/ | grep -i permissions-policy"
+    },
+    {
+      "id": "guard",
+      "ar": "حارس المسارات الداخلية",
+      "short": "حارس المسارات",
+      "w": 8,
+      "sev": "high",
+      "why": "ملفات المستودع (security/ · audit/ · test/ · scripts/ · android/ · *.md) تُخدم علنًا على Pages إن لم يحجبها وسيط؛ وفيها SQL السياسات وملاحظات داخلية ومنطق البناء.",
+      "how": "functions/_middleware.js يفكّ ترميز المسار ثلاث مرات ويطوي الشرطة المائلة قبل المقارنة، ويرد 404 على المجلدات والامتدادات الداخلية؛ ويبقى apk/ متاحًا عمدًا للتوزيع.",
+      "files": [
+        "functions/_middleware.js",
+        "_routes.json"
+      ],
+      "verify": "curl -s -o /dev/null -w '%{http_code}' https://<site>/README.md   # المطلوب 404"
+    },
+    {
+      "id": "vault",
+      "ar": "خزنة أسرار في IndexedDB + CryptoKey",
+      "short": "خزنة الأسرار",
+      "w": 10,
+      "sev": "critical",
+      "why": "توكن GitHub ومفاتيح الذكاء نصّ صريح في localStorage يُقرأ بأي XSS أو إضافة متصفح أو نسخة احتياطية للجهاز. المفتاح غير القابل للاستخراج يجعل النسخة المشفّرة بلا قيمة خارج الصفحة.",
+      "how": "IndexedDB لمخزن واحد + CryptoKey (AES-GCM، extractable:false) + ترحيل القيم القديمة من localStorage ثم مسحها؛ القراءة متزامنة من ذاكرة الوصول بعد الترحيل.",
+      "files": [
+        "index.html",
+        "test/v84-pat-vault.mjs",
+        "test/v84-secrets-vault.mjs"
+      ],
+      "verify": "في وحدة التحكم: __infVault.status() و__patVault.status()"
+    },
+    {
+      "id": "preflight",
+      "ar": "بوابة فحص آلي قبل النشر",
+      "short": "فحص مسبق",
+      "w": 8,
+      "sev": "high",
+      "why": "بلا بوابة آلية يصل خطأ صياغة أو مرجع مفقود أو انفصال بين CSP والوسيط إلى الإنتاج. الفحص يجعل الدفع مرفوضًا قبل أن ينكسر الموقع.",
+      "how": "workflow preflight.yml يشغّل scripts/preflight.py (صياغة كل سكربت مضمّن، مراجع الملفات، ثوابت الهوية والأمان، ميزانية الحجم) وguard-security.mjs لاتساق CSP، ويُشترط أخضر قبل الدمج.",
+      "files": [
+        ".github/workflows/preflight.yml",
+        "scripts/preflight.py",
+        "scripts/guard-security.mjs"
+      ],
+      "verify": "gh run list --workflow preflight.yml --limit 1"
+    },
+    {
+      "id": "schema",
+      "ar": "مخطط Supabase موثّق في migrations",
+      "short": "مخطط Supabase",
+      "w": 6,
+      "sev": "medium",
+      "why": "سياسات RLS والدوال الحيّة غير المحفوظة في Git تعني أن أي تعديل يدوي في الإنتاج لا يمكن مراجعته أو إعادته. المخطط في المستودع هو المرجع الوحيد.",
+      "how": "supabase/migrations/0001_baseline.sql يوثّق الجداول والسياسات والدوال كما هي حيًّا (بلا أسرار)، وكل تغيير لاحق migration جديدة.",
+      "files": [
+        "supabase/migrations/"
+      ],
+      "verify": "ls supabase/migrations/"
+    },
+    {
+      "id": "android",
+      "ar": "تطبيق أندرويد: allowBackup=false وcleartext=false",
+      "short": "مانيفست APK",
+      "w": 6,
+      "sev": "medium",
+      "why": "allowBackup=true ينسخ بيانات التطبيق (بما فيها ما لم يُشفّر) إلى نسخة الجهاز السحابية؛ والcleartext يسمح لطلب http عادي داخل التطبيق.",
+      "how": "android:allowBackup=\"false\" وandroid:usesCleartextTraffic=\"false\" في AndroidManifest، وتوقيع نسخة الإصدار بمفتاح الإنتاج خارج المستودع.",
+      "files": [
+        "android/app/src/main/AndroidManifest.xml",
+        "apk/"
+      ],
+      "verify": "grep -o 'allowBackup=\"[^\"]*\"' android/app/src/main/AndroidManifest.xml"
+    },
+    {
+      "id": "dependabot",
+      "ar": "Dependabot alerts مفعّلة",
+      "short": "Dependabot",
+      "w": 5,
+      "sev": "medium",
+      "why": "تبعيات Gradle وActions تُعلن عنها ثغرات معروفة؛ بلا Dependabot لا يصل التنبيه إلا بالبحث اليدوي.",
+      "how": "Settings → Code security: فعّل Dependabot alerts وsecurity updates وأضف .github/dependabot.yml لـ gradle وgithub-actions. ودلالة الردّ الحيّ: 403 برسالة «Dependabot alerts are disabled for this repository» تعني مطفأة فعلًا، و403 برسالة «Resource not accessible by integration» تعني مفعّلة وأن صلاحية التوكن وحدها تحجب قراءة التنبيهات.",
+      "files": [
+        ".github/dependabot.yml"
+      ],
+      "verify": "gh api repos/<owner>/<repo>/dependabot/alerts"
+    },
+    {
+      "id": "secretscan",
+      "ar": "Secret scanning + Push protection",
+      "short": "Secret scanning",
+      "w": 5,
+      "sev": "medium",
+      "why": "أي مفتاح يُكتب في ملف بالخطأ يصل Git للأبد. Push protection تمنع الدفع نفسه، وSecret scanning تنبّه بعد الحدث.",
+      "how": "Settings → Code security: فعّل Secret scanning وPush protection على المستودع وعلى المؤسسة. على الخطة المجانية لا يتاح البند للمستودعات الخاصة، فيُسجَّل «ناقصًا» بوزنه (5) بصدق حتى يُقرَّر استثناؤه.",
+      "files": [],
+      "verify": "gh api repos/<owner>/<repo>/secret-scanning/alerts"
+    },
+    {
+      "id": "hygiene",
+      "ar": "نظافة المستودع",
+      "short": "نظافة المستودع",
+      "w": 6,
+      "sev": "medium",
+      "why": "ملف .env أو keystore تالف أو بريد شخصي داخل الكود = تسريب دائم في تاريخ Git لا يُمسح بحذف الملف.",
+      "how": ".gitignore يحجب *.keystore و*.jks وkeystore.properties وnode_modules، والهوية هي بريد المشاريع eng.of.infinity@gmail.com وحده، ولا مفاتيح في أي ملف.",
+      "files": [
+        ".gitignore"
+      ],
+      "verify": "git log --all --oneline -- '*.env' '*.keystore'"
+    }
+  ],
+  "platforms": {
+    "infinity-dashboard": {
+      "site": "https://infinity-dashboard.pages.dev/",
+      "lastCommit": {
+        "sha": "e144c90",
+        "at": "2026-12-17T04:50:15Z",
+        "msg": "build-apk: إزالة وسم skip ci من رسالة كوميت APK كي ينشره Cloudflare Pages"
+      },
+      "note": "اللوحة نفسها هي المرجع: وسيط nonce لكل استجابة، وخزنة توكن وأسرار في IndexedDB، وفحص Preflight آلي أخضر على كل دفع، وتنبيهات Dependabot alerts وsecurity updates مفعّلة. الدرجة 95/100 لأن Secret scanning (وزن 5) لم يعد يُستثنى ب«غير مقروء» بل يُحسب ناقصًا بصدق (غير متاح للمستودعات الخاصة في الخطة المجانية) حتى يردّ أيمن على استثنائه؛ وبقية المحاور مكتملة.",
+      "checks": {
+        "csp": {
+          "st": "ok",
+          "ev": "ترويسة CSP كاملة من الوسيط على الاستجابة الحيّة (curl -I 2026-12-18 04:26Z · nonce جديد في كل طلب)."
+        },
+        "cspStrict": {
+          "st": "ok",
+          "ev": "script-src 'self' 'nonce-…' فقط — بلا 'unsafe-inline' للسكربتات."
+        },
+        "hsts": {
+          "st": "ok",
+          "ev": "max-age=31536000; includeSubDomains."
+        },
+        "xfo": {
+          "st": "ok",
+          "ev": "DENY من الوسيط و_headers."
+        },
+        "nosniff": {
+          "st": "ok",
+          "ev": "nosniff على كل استجابة."
+        },
+        "referrer": {
+          "st": "ok",
+          "ev": "no-referrer."
+        },
+        "perms": {
+          "st": "ok",
+          "ev": "geolocation=(), camera=(), microphone=(self)."
+        },
+        "guard": {
+          "st": "ok",
+          "ev": "/README.md و/security/RUNBOOK.md و/scripts/preflight.py و/android/… كلها 404 حيًّا (قياس 2026-12-16 12:00Z)."
+        },
+        "vault": {
+          "st": "ok",
+          "ev": "‏__patVault للتوكن و__infVault لأسرار الذكاء: IndexedDB + AES-GCM ومفتاح extractable:false (v84)."
+        },
+        "preflight": {
+          "st": "ok",
+          "ev": "آخر دورة Preflight نجحت على 545285d (2026-12-16 16:28Z · run 49846531899): صياغة كل سكربت مضمّن، مراجع الملفات، ثوابت الهوية، وميزانية الحجم؛ والالتزامات التالية لبناء APK فقط (e144c90) لا يطلبها مسار الوركفلو. ودفع تحديث خط الأساس هذا (2026-12-18) يمرّ بـPreflight نفسه."
+        },
+        "schema": {
+          "st": "ok",
+          "ev": "supabase/migrations/0001_baseline.sql موثّق في المستودع؛ وتحصين 2026-12-18 على المشروع الحيّ gyufbddujnllmmahysdz نفّذته @veo بعد موافقة أيمن: نسخة family_workspaces_bak_20261215 بـRLS وبلا وصول anon/authenticated · سحب anon من ft_admin_list/save/delete وft_sso_list/setpass/remove · تضييق presence وtrees."
+        },
+        "android": {
+          "st": "ok",
+          "ev": "allowBackup=false وusesCleartextTraffic=false، والملف الموقّع منشور بـapk/."
+        },
+        "dependabot": {
+          "st": "ok",
+          "ev": "Dependabot alerts مفعّلة، و@veo فعّلت Dependabot security updates في المستودعات الستة (2026-12-18)؛ ويشهد مؤشر الـAPI أن الردّ في الست «Resource not accessible by integration» (صلاحية التوكن) لا «Dependabot alerts are disabled». التنبيهات المفتوحة نفسها لا تُقرأ بهذا الاتصال فتُراجع من Settings → Code security."
+        },
+        "secretscan": {
+          "st": "miss",
+          "ev": "Secret scanning + Push protection غير متاحين للمستودعات الخاصة في الخطة المجانية — البند «ناقص» بوزنه (5) بصدق (2026-12-18) حتى يردّ أيمن على استثنائه؛ والـAPI يعيد 403 «Resource not accessible by integration» فلا تُقرأ التنبيهات."
+        },
+        "hygiene": {
+          "st": "ok",
+          "ev": "لا .env ولا keystore في الشجرة، والتحقق يدور في scripts/preflight.py على كل دفع."
+        }
+      }
+    },
+    "infinity-platform": {
+      "site": "https://infinity-platform.pages.dev/",
+      "lastCommit": {
+        "sha": "2019eb4",
+        "at": "2026-12-18T04:13:47Z",
+        "msg": "🛡️ CI: تثبيت Actions بالـSHA في barca-live.yml وupdate-news.yml (v4.4.0 / v5.6.0)"
+      },
+      "note": "أوسع سياسة CSP بين المنصات (تسمح cdn.jsdelivr.net لملفات i18n) مع nonce لكل استجابة ووسيط يحجب مسارات المستودع. Referrer-Policy صار no-referrer حيًّا في e0e81a1، وثُبِّتت Actions بالـSHA في barca-live.yml وupdate-news.yml (2019eb4 · Preflight أخضر 50223117515)، وDependabot alerts وsecurity updates مفعّلة. الدرجة 95/100 لنقص Secret scanning (وزن 5) وحده.",
+      "checks": {
+        "csp": {
+          "st": "ok",
+          "ev": "ترويسة CSP من الوسيط (nonce) على الاستجابة الحيّة (curl -I 2026-12-18 04:26Z)."
+        },
+        "cspStrict": {
+          "st": "ok",
+          "ev": "script-src 'self' 'nonce-…' + jsdelivr + Google — بلا 'unsafe-inline'."
+        },
+        "hsts": {
+          "st": "ok",
+          "ev": "max-age=31536000; includeSubDomains."
+        },
+        "xfo": {
+          "st": "ok",
+          "ev": "DENY."
+        },
+        "nosniff": {
+          "st": "ok",
+          "ev": "nosniff."
+        },
+        "referrer": {
+          "st": "ok",
+          "ev": "no-referrer في _headers وفي SEC_HEADERS بالوسيط — مُقاس حيًّا على infinity-platform.pages.dev (curl -I 2026-12-15 18:38Z)، وكان strict-origin-when-cross-origin قبل e0e81a1."
+        },
+        "perms": {
+          "st": "ok",
+          "ev": "camera=(), microphone=(self), geolocation=(), payment=(), usb=(), serial=(), bluetooth=()."
+        },
+        "guard": {
+          "st": "ok",
+          "ev": "الوسيط يرد 404 على /README.md و/security/RUNBOOK.md و/test/… حيًّا."
+        },
+        "vault": {
+          "st": "ok",
+          "ev": "‏__infVault: IndexedDB ومفتاح CryptoKey غير قابل للاستخراج (extractable:false)."
+        },
+        "preflight": {
+          "st": "ok",
+          "ev": "آخر دورة Preflight نجحت على 2019eb4 (2026-12-18 04:14Z · run 50223117515) بعد تثبيت Actions بالـSHA في barca-live.yml وupdate-news.yml — مع الإبقاء على build-apk.yml الموقّع بمفتاح العائلة."
+        },
+        "schema": {
+          "st": "ok",
+          "ev": "supabase/migrations/0001_baseline.sql موثّق في المستودع؛ وتحصين 2026-12-18 على المشروع الحيّ gyufbddujnllmmahysdz نفّذته @veo بعد موافقة أيمن: نسخة family_workspaces_bak_20261215 بـRLS وبلا وصول anon/authenticated · سحب anon من ft_admin_list/save/delete وft_sso_list/setpass/remove · تضييق presence وtrees."
+        },
+        "android": {
+          "st": "ok",
+          "ev": "allowBackup=false وcleartext=false."
+        },
+        "dependabot": {
+          "st": "ok",
+          "ev": "Dependabot alerts مفعّلة، و@veo فعّلت Dependabot security updates في المستودعات الستة (2026-12-18)؛ ويشهد مؤشر الـAPI أن الردّ في الست «Resource not accessible by integration» (صلاحية التوكن) لا «Dependabot alerts are disabled». التنبيهات المفتوحة نفسها لا تُقرأ بهذا الاتصال فتُراجع من Settings → Code security."
+        },
+        "secretscan": {
+          "st": "miss",
+          "ev": "Secret scanning + Push protection غير متاحين للمستودعات الخاصة في الخطة المجانية — البند «ناقص» بوزنه (5) بصدق (2026-12-18) حتى يردّ أيمن على استثنائه؛ والـAPI يعيد 403 «Resource not accessible by integration» فلا تُقرأ التنبيهات."
+        },
+        "hygiene": {
+          "st": "ok",
+          "ev": "لا .env ولا keystore؛ بريد المشاريع وحده في الكود."
+        }
+      }
+    },
+    "infinity-perfume-lab": {
+      "site": "https://infinity-perfume-lab.pages.dev/",
+      "lastCommit": {
+        "sha": "929793b8",
+        "at": "2026-12-18T04:32:53Z",
+        "msg": "🌸 إضافة 500 عطر جديد (5,493) — ديزاينر ونيش وعربي/شرقي بصور شفافة 216×288"
+      },
+      "note": "تحصين 2026-12-15 (8b334b3) ثم preflight.yml في 915aa6f: `_headers` صار قسم `/*` واحدًا، وCSP انتقلت إلى الوسيط بـnonce، وخزنة aromaSecrets في IndexedDB بمفتاح غير قابل للاستخراج، وتوثيق المخطط في supabase/migrations. الدرجة 95/100 لنقص Secret scanning (وزن 5) وحده. ونُظِّف تاريخ main عبر filter-repo (929793b8 · 2026-12-18): 0 التزامات بالبريد المطبعي eng.off.infinity@gmail.com على main (كانت 9)؛ وبقي التاريخ القديم (وفيه البريد الشخصي) في الفروع القديمة (feat/* · sec/*) والوسوم القديمة (v1.0–v3.2) بانتظار قرار أيمن.",
+      "checks": {
+        "csp": {
+          "st": "ok",
+          "ev": "ترويسة CSP من الوسيط لكل استجابة HTML (nonce جديد في كل طلب · curl -I 2026-12-15 18:38Z)."
+        },
+        "cspStrict": {
+          "st": "ok",
+          "ev": "script-src 'self' 'nonce-…' بلا 'unsafe-inline'؛ 0 انتهاك CSP في Chrome بلا رأس (2026-12-15)."
+        },
+        "hsts": {
+          "st": "ok",
+          "ev": "max-age=31536000; includeSubDomains حيًّا بعد دمج قسم /* الواحد."
+        },
+        "xfo": {
+          "st": "ok",
+          "ev": "DENY حيًّا (كان لا يصل بسبب تكرار /*)."
+        },
+        "nosniff": {
+          "st": "ok",
+          "ev": "nosniff حيًّا على كل استجابة."
+        },
+        "referrer": {
+          "st": "ok",
+          "ev": "Referrer-Policy: no-referrer حيًّا (كانت لا تصل بسبب تكرار /*)."
+        },
+        "perms": {
+          "st": "ok",
+          "ev": "geolocation=(), camera=(), microphone=(self), payment=(), usb=(), serial=(), bluetooth=(), display-capture=()."
+        },
+        "guard": {
+          "st": "ok",
+          "ev": "الوسيط يرد 404 على /README.md و/security/RUNBOOK.md و/android/… حيًّا."
+        },
+        "vault": {
+          "st": "ok",
+          "ev": "‏aromaSecrets: IndexedDB + AES-GCM ومفتاح CryptoKey extractable:false؛ localStorage الخام = null، السجل المشفّر 89 بايت/iv 12، والقيمة تعود بعد إعادة التحميل (Chrome 2026-12-15)."
+        },
+        "preflight": {
+          "st": "ok",
+          "ev": "آخر دورة Preflight نجحت على 929793b8 (2026-12-18 04:52–04:56Z · run 50227902351) بعد تنظيف تاريخ main بـfilter-repo: 18 ملف اختبار وحارس الأسرار والهوية واتساق CSP."
+        },
+        "schema": {
+          "st": "ok",
+          "ev": "supabase/migrations/0001_baseline.sql — وثيقة مرجعية بلا DDL؛ وتحصين 2026-12-18 طُبِّق على المشروع الحيّ gyufbddujnllmmahysdz (نسخة family_workspaces_bak_20261215 بـRLS · سحب anon من دوال الإدارة/SSO · تضييق presence وtrees)."
+        },
+        "android": {
+          "st": "ok",
+          "ev": "allowBackup=false وcleartext=false."
+        },
+        "dependabot": {
+          "st": "ok",
+          "ev": "Dependabot alerts مفعّلة، و@veo فعّلت Dependabot security updates في المستودعات الستة (2026-12-18)؛ ويشهد مؤشر الـAPI أن الردّ في الست «Resource not accessible by integration» (صلاحية التوكن) لا «Dependabot alerts are disabled». التنبيهات المفتوحة نفسها لا تُقرأ بهذا الاتصال فتُراجع من Settings → Code security."
+        },
+        "secretscan": {
+          "st": "miss",
+          "ev": "Secret scanning + Push protection غير متاحين للمستودعات الخاصة في الخطة المجانية — البند «ناقص» بوزنه (5) بصدق (2026-12-18) حتى يردّ أيمن على استثنائه؛ والـAPI يعيد 403 «Resource not accessible by integration» فلا تُقرأ التنبيهات."
+        },
+        "hygiene": {
+          "st": "ok",
+          "ev": "لا .env ولا keystore في الشجرة؛ البريد الخاطئ eng.off.infinity@gmail.com ما زال نصًّا في قائمة المنع داخل scripts/guard-security.mjs (نمط حارس)، لكن عدد الالتزامات التي يحمله مؤلِّفًا على main صار 0 بعد التنظيف بـfilter-repo (929793b8 · كانت 9). وبقي التاريخ القديم (وفيه البريد الشخصي) في الفروع القديمة (feat/* · sec/*) والوسوم القديمة (v1.0–v3.2) بانتظار قرار أيمن."
+        }
+      }
+    },
+    "family-tree": {
+      "site": "https://infinity-family.pages.dev/",
+      "lastCommit": {
+        "sha": "e4b9959",
+        "at": "2026-12-17T04:50:41Z",
+        "msg": "build-apk: إزالة وسم skip ci من رسالة كومت APK كي ينشره Cloudflare Pages"
+      },
+      "note": "تحصين 2026-12-15 (ef89752): الوسيط يولّد nonce لكل استجابة HTML ويضع CSP في الترويسة بلا unsafe-inline، مع no-referrer وخزنة ftSecrets (IndexedDB + CryptoKey) وتوثيق المخطط. وتحصين Supabase (gyufbddujnllmmahysdz) نُفِّذ 2026-12-18: نسخة family_workspaces_bak_20261215 (5,505 صفًا) بـRLS وبلا وصول anon/authenticated، وسحب EXECUTE عن anon من ft_admin_list/save/delete وft_sso_list/setpass/remove، واستبدال presence_anon_all بقراءة وإدراج مسقوفين، وتضييق trees_anon_select على the-infinity-engineer وحده — مع الإبقاء على ft_find_by_code لمسار دعوات ?code=. الدرجة 95/100 لنقص Secret scanning (وزن 5) وحده.",
+      "checks": {
+        "csp": {
+          "st": "ok",
+          "ev": "ترويسة CSP من الوسيط (أُزيل سطر CSP من _headers تفاديًا لتقاطع سياستين · curl -I 2026-12-18 04:26Z)."
+        },
+        "cspStrict": {
+          "st": "ok",
+          "ev": "script-src 'self' 'nonce-…' لكل استجابة HTML؛ 0 انتهاك CSP في Chrome بلا رأس (2026-12-15)."
+        },
+        "hsts": {
+          "st": "ok",
+          "ev": "max-age=31536000; includeSubDomains."
+        },
+        "xfo": {
+          "st": "ok",
+          "ev": "DENY."
+        },
+        "nosniff": {
+          "st": "ok",
+          "ev": "nosniff."
+        },
+        "referrer": {
+          "st": "ok",
+          "ev": "Referrer-Policy: no-referrer حيًّا (كانت strict-origin-when-cross-origin)."
+        },
+        "perms": {
+          "st": "ok",
+          "ev": "camera=(), microphone=(self), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), display-capture=()."
+        },
+        "guard": {
+          "st": "ok",
+          "ev": "/README.md و/security/RUNBOOK.md و/test/… كلها 404 حيًّا."
+        },
+        "vault": {
+          "st": "ok",
+          "ev": "‏ftSecrets.mode = enc حيًّا: IndexedDB + AES-GCM ومفتاح CryptoKey غير قابل للاستخراج."
+        },
+        "preflight": {
+          "st": "ok",
+          "ev": "آخر دورة Preflight نجحت على 1b4152f (2026-12-16 21:15Z · run 49906694807)؛ والتزامات بناء APK بعده لا يطلبها مسار الوركفلو."
+        },
+        "schema": {
+          "st": "ok",
+          "ev": "supabase/migrations/0001_baseline.sql؛ وتحصين 2026-12-18 نُفِّذ حيًّا على المشروع gyufbddujnllmmahysdz (جدول family_workspaces): نسخة family_workspaces_bak_20261215 (5,505 صفًا) بـRLS وبلا وصول anon/authenticated · سحب anon من ft_admin_list/save/delete وft_sso_list/setpass/remove · ft_presence_read/ft_presence_insert بدل presence_anon_all (سقف 8192 بايت · مفتاح ≤80 · created_at خلال ساعة) · trees_anon_select على the-infinity-engineer وpayload غير فارغ. أبقى @veo ft_find_by_code لـanon لمسار ?code=."
+        },
+        "android": {
+          "st": "ok",
+          "ev": "allowBackup=false وcleartext=false."
+        },
+        "dependabot": {
+          "st": "ok",
+          "ev": "Dependabot alerts مفعّلة، و@veo فعّلت Dependabot security updates في المستودعات الستة (2026-12-18)؛ ويشهد مؤشر الـAPI أن الردّ في الست «Resource not accessible by integration» (صلاحية التوكن) لا «Dependabot alerts are disabled». التنبيهات المفتوحة نفسها لا تُقرأ بهذا الاتصال فتُراجع من Settings → Code security."
+        },
+        "secretscan": {
+          "st": "miss",
+          "ev": "Secret scanning + Push protection غير متاحين للمستودعات الخاصة في الخطة المجانية — البند «ناقص» بوزنه (5) بصدق (2026-12-18) حتى يردّ أيمن على استثنائه؛ والـAPI يعيد 403 «Resource not accessible by integration» فلا تُقرأ التنبيهات."
+        },
+        "hygiene": {
+          "st": "ok",
+          "ev": "لا .env ولا keystore؛ و.gitignore يحجب مفاتيح التوقيع، وبريد المشاريع وحده في الكود."
+        }
+      }
+    },
+    "infinity-brain": {
+      "site": "https://infinity-brain.pages.dev/",
+      "lastCommit": {
+        "sha": "6f6b0a1",
+        "at": "2026-12-17T11:21:35Z",
+        "msg": "test: npm test يشمل v52 وv53 (محاذاة مع preflight)"
+      },
+      "note": "سياسة CSP أوسع (connect-src https:) عن قصد لأن مفتاح المساعد الاختياري يكتبه المالك بأي base — وهي بلا unsafe-inline للسكربتات، وتنبيهات Dependabot alerts وsecurity updates مفعّلة. عادت بوابة Preflight خضراء على 6f6b0a1 (2026-12-17 11:21Z): 53 ملف اختبار و3,117/3,117 فحصًا و0 فاشل بعد إضافة v44..v53 إلى FILES ورفع EXPECTED_TESTS إلى 3117. الدرجة 95/100 لنقص Secret scanning (وزن 5) وحده.",
+      "checks": {
+        "csp": {
+          "st": "ok",
+          "ev": "ترويسة CSP من الوسيط (nonce) على الاستجابة الحيّة."
+        },
+        "cspStrict": {
+          "st": "ok",
+          "ev": "script-src 'self' 'nonce-…' + Google."
+        },
+        "hsts": {
+          "st": "ok",
+          "ev": "max-age=31536000; includeSubDomains."
+        },
+        "xfo": {
+          "st": "ok",
+          "ev": "DENY."
+        },
+        "nosniff": {
+          "st": "ok",
+          "ev": "nosniff."
+        },
+        "referrer": {
+          "st": "ok",
+          "ev": "no-referrer."
+        },
+        "perms": {
+          "st": "ok",
+          "ev": "camera=(), microphone=(self), geolocation=()."
+        },
+        "guard": {
+          "st": "ok",
+          "ev": "/README.md و/scripts/… 404 حيًّا عبر وسيط يفكّ الترميز ثلاث مرات."
+        },
+        "vault": {
+          "st": "ok",
+          "ev": "‏__infVault: IndexedDB + CryptoKey غير قابل للاستخراج."
+        },
+        "preflight": {
+          "st": "ok",
+          "ev": "آخر دورة Preflight نجحت على 6f6b0a1 (2026-12-17 11:21Z · run 50041143416): 53 ملف اختبار و3,117/3,117 فحصًا ناجحًا · ملفات فاشلة: 0 — بعد إضافة test/v44..v53 إلى FILES ورفع EXPECTED_TESTS من 3036 إلى 3117. ودورة 08b8d9e أُلغيت (cancelled) بالتزامن مع الدفعة التالية."
+        },
+        "schema": {
+          "st": "ok",
+          "ev": "supabase/migrations/0001_baseline.sql موثّق في المستودع؛ وتحصين 2026-12-18 على المشروع الحيّ gyufbddujnllmmahysdz نفّذته @veo بعد موافقة أيمن: نسخة family_workspaces_bak_20261215 بـRLS وبلا وصول anon/authenticated · سحب anon من ft_admin_list/save/delete وft_sso_list/setpass/remove · تضييق presence وtrees."
+        },
+        "android": {
+          "st": "ok",
+          "ev": "allowBackup=false وcleartext=false."
+        },
+        "dependabot": {
+          "st": "ok",
+          "ev": "Dependabot alerts مفعّلة، و@veo فعّلت Dependabot security updates في المستودعات الستة (2026-12-18)؛ ويشهد مؤشر الـAPI أن الردّ في الست «Resource not accessible by integration» (صلاحية التوكن) لا «Dependabot alerts are disabled». التنبيهات المفتوحة نفسها لا تُقرأ بهذا الاتصال فتُراجع من Settings → Code security."
+        },
+        "secretscan": {
+          "st": "miss",
+          "ev": "Secret scanning + Push protection غير متاحين للمستودعات الخاصة في الخطة المجانية — البند «ناقص» بوزنه (5) بصدق (2026-12-18) حتى يردّ أيمن على استثنائه؛ والـAPI يعيد 403 «Resource not accessible by integration» فلا تُقرأ التنبيهات."
+        },
+        "hygiene": {
+          "st": "ok",
+          "ev": "لا .env ولا keystore."
+        }
+      }
+    }
+  }
+}
