@@ -1,6 +1,6 @@
 {
  "fixtures": {
-  "updated": "21/12 13:30 بتوقيت الرياض",
+  "updated": "21/12 16:37 بتوقيت الرياض",
   "src": "ESPN + يلا كورة (https://www.yallakora.com/matches-center)",
   "leagues": [
    {
@@ -328,111 +328,8 @@
   "note": "المصادر: ESPN للقادمة والمباشرة والنتائج، ويلا كورة لمركز المباريات بالعربي. المواعيد بتوقيت الرياض."
  },
  "yalla": {
-  "updated": "21/12 13:30 بتوقيت الرياض",
+  "updated": "21/12 16:37 بتوقيت الرياض",
   "src": "https://www.yallakora.com/matches-center",
-  "leagues": [
-   {
-    "n": "الدوري الإنجليزي",
-    "matches": [
-     {
-      "h": "تشيلسي",
-      "a": "أستون فيلا",
-      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/Chelsea2018_7_29_15_28.jpg",
-      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/9/10/AstonVilla2018_9_10_12_22.jpg",
-      "t": "23:00",
-      "s": "",
-      "st": "soon",
-      "ch": "beIN SPORTS 1 الأسبوع السادس عشر لم تبدأ",
-      "u": "https://www.yallakora.com/epl/3033/match/115078/%d8%aa%d8%b4%d9%8a%d9%84%d8%b3%d9%8a--%d8%a3%d8%b3%d8%aa%d9%88%d9%86-%d9%81%d9%8a%d9%84%d8%a7--%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a#MC_MatcheDetails"
-     }
-    ]
-   },
-   {
-    "n": "الدوري الإسباني",
-    "matches": [
-     {
-      "h": "أتلتيك بلباو",
-      "a": "ريال بيتيس",
-      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/AthleticBilbao2018_7_29_14_44.jpg",
-      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/RealBetis2018_7_29_14_50.jpg",
-      "t": "23:00",
-      "s": "",
-      "st": "soon",
-      "ch": "beIN SPORTS 2 الأسبوع السابع عشر لم تبدأ",
-      "u": "https://www.yallakora.com/la-liga/3034/match/114606/%d8%a3%d8%aa%d9%84%d8%aa%d9%8a%d9%83-%d8%a8%d9%84%d8%a8%d8%a7%d9%88--%d8%b1%d9%8a%d8%a7%d9%84-%d8%a8%d9%8a%d8%aa%d9%8a%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d8%b3%d8%a8%d8%a7%d9%86%d9%8a#MC_MatcheDetails"
-     }
-    ]
-   },
-   {
-    "n": "الدوري التركي",
-    "matches": [
-     {
-      "h": "طرابزون سبور",
-      "a": "كوجالي سبور",
-      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/7/15/Trabzonspor2021_7_15_15_32.jpg",
-      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2025/8/1/Kocaelispor12025_8_1_16_31.webp",
-      "t": "20:00",
-      "s": "",
-      "st": "soon",
-      "ch": "beIN SPORTS 2 الأسبوع السادس عشر لم تبدأ",
-      "u": "https://www.yallakora.com/turkish-super-lig/3039/match/114813/%d8%b7%d8%b1%d8%a7%d8%a8%d8%b2%d9%88%d9%86-%d8%b3%d8%a8%d9%88%d8%b1-%d9%83%d9%88%d8%ac%d8%a7%d9%84%d9%8a-%d8%b3%d8%a8%d9%88%d8%b1-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%aa%d8%b1%d9%83%d9%8a#MC_MatcheDetails"
-     }
-    ]
-   },
-   {
-    "n": "الدوري البرتغالي",
-    "matches": [
-     {
-      "h": "ريو آفي",
-      "a": "بنفيكا",
-      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/30/RioAve2018_7_30_10_23.jpg",
-      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/8/12/Benfica2018_8_12_13_8.jpg",
-      "t": "21:45",
-      "s": "",
-      "st": "soon",
-      "ch": "الأسبوع الخامس عشر لم تبدأ",
-      "u": "https://www.yallakora.com/primeira-liga/3038/match/114756/%d8%b1%d9%8a%d9%88-%d8%a2%d9%81%d9%8a-%d8%a8%d9%86%d9%81%d9%8a%d9%83%d8%a7-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a8%d8%b1%d8%aa%d8%ba%d8%a7%d9%84%d9%8a#MC_MatcheDetails"
-     },
-     {
-      "h": "فاماليكاو",
-      "a": "بورتو",
-      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2020/3/16/Famalicao12020_3_16_19_44.jpg",
-      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/30/Porto2018_7_30_10_21.jpg",
-      "t": "23:45",
-      "s": "",
-      "st": "soon",
-      "ch": "الأسبوع الخامس عشر لم تبدأ",
-      "u": "https://www.yallakora.com/primeira-liga/3038/match/114753/%d9%81%d8%a7%d9%85%d8%a7%d9%84%d9%8a%d9%83%d8%a7%d9%88-%d8%a8%d9%88%d8%b1%d8%aa%d9%88-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a8%d8%b1%d8%aa%d8%ba%d8%a7%d9%84%d9%8a#MC_MatcheDetails"
-     }
-    ]
-   },
-   {
-    "n": "الدوري السعودي",
-    "matches": [
-     {
-      "h": "الرياض",
-      "a": "الهلال",
-      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/8/2/xOyjlucX_400x4002026_8_2_18_28.webp",
-      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2024/8/13/11142024_8_13_20_18.jpg",
-      "t": "17:45",
-      "s": "",
-      "st": "soon",
-      "ch": "ثمانية 2 الأسبوع التاسع لم تبدأ",
-      "u": "https://www.yallakora.com/ksa-league/3040/match/112786/%d8%a7%d9%84%d8%b1%d9%8a%d8%a7%d8%b6-%d8%a7%d9%84%d9%87%d9%84%d8%a7%d9%84-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a#MC_MatcheDetails"
-     },
-     {
-      "h": "الاتحاد",
-      "a": "الشباب",
-      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/9/7/Ittihad2021_9_7_16_53.jpg",
-      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2023/7/29/331774651_1362804437889036_4103221782658863338_n2023_7_29_22_41.jpg",
-      "t": "20:00",
-      "s": "",
-      "st": "soon",
-      "ch": "ثمانية 1 الأسبوع التاسع لم تبدأ",
-      "u": "https://www.yallakora.com/ksa-league/3040/match/112787/%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%b4%d8%a8%d8%a7%d8%a8-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a#MC_MatcheDetails"
-     }
-    ]
-   }
-  ]
+  "leagues": []
  }
 }
