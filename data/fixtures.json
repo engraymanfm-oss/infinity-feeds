@@ -1,11 +1,11 @@
 {
  "fixtures": {
-  "updated": "22/12 22:29 بتوقيت الرياض",
+  "updated": "23/12 01:07 بتوقيت الرياض",
   "src": "ESPN + يلا كورة (https://www.yallakora.com/matches-center)",
   "leagues": [
    {
     "n": "الدوري الإنجليزي",
-    "round": "26 ديسمبر",
+    "round": "26–27 ديسمبر",
     "fx": [
      [
       "2026-12-26T15:30",
@@ -41,6 +41,21 @@
       "2026-12-26T23:00",
       "Newcastle United",
       "Manchester City"
+     ],
+     [
+      "2026-12-27T17:00",
+      "Coventry City",
+      "Chelsea"
+     ],
+     [
+      "2026-12-27T19:30",
+      "Manchester United",
+      "Nottingham Forest"
+     ],
+     [
+      "2026-12-27T22:00",
+      "Crystal Palace",
+      "Arsenal"
      ]
     ]
    }
@@ -200,7 +215,7 @@
    },
    {
     "n": "الدوري السعودي (روشن)",
-    "round": "15–21 ديسمبر",
+    "round": "16–21 ديسمبر",
     "fx": [
      [
       "2026-12-21T20:00",
@@ -264,20 +279,6 @@
       "Al Kholood",
       1,
       2
-     ],
-     [
-      "2026-12-15T20:00",
-      "Al Ahli",
-      "Al Ettifaq",
-      3,
-      1
-     ],
-     [
-      "2026-12-15T17:50",
-      "Al Hazem",
-      "Al Qadsiah",
-      1,
-      6
      ]
     ]
    }
@@ -323,10 +324,6 @@
    "Manchester United": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
    "Chelsea": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
    "Aston Villa": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-   "Al Hazem": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
-   "Al Qadsiah": "https://a.espncdn.com/i/teamlogos/soccer/500/22022.png",
-   "Al Ahli": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
-   "Al Ettifaq": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
    "Al Fateh": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png",
    "Al Kholood": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
    "Al Shabab": "https://a.espncdn.com/i/teamlogos/soccer/500/793.png",
@@ -345,117 +342,8 @@
   "note": "المصادر: ESPN للقادمة والمباشرة والنتائج، ويلا كورة لمركز المباريات بالعربي. المواعيد بتوقيت الرياض."
  },
  "yalla": {
-  "updated": "22/12 22:29 بتوقيت الرياض",
+  "updated": "23/12 01:07 بتوقيت الرياض",
   "src": "https://www.yallakora.com/matches-center",
-  "leagues": [
-   {
-    "n": "الدوري المصري",
-    "matches": [
-     {
-      "h": "أبو قير للاسمدة",
-      "a": "وادي دجلة",
-      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/10/9/AboKeer2018_10_9_12_13.jpg",
-      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2019/2/18/WadiDegla2019_2_18_10_17.jpg",
-      "t": "18:00",
-      "s": "0-0",
-      "st": "finished",
-      "ch": "ON Sport MAX الأسبوع الثاني عشر انتهت",
-      "u": "https://www.yallakora.com/egyptian-league/3031/match/112160/%d8%a3%d8%a8%d9%88-%d9%82%d9%8a%d8%b1-%d9%84%d9%84%d8%a7%d8%b3%d9%85%d8%af%d8%a9-%d9%88%d8%a7%d8%af%d9%8a-%d8%af%d8%ac%d9%84%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a#MC_MatcheDetails"
-     },
-     {
-      "h": "بترول أسيوط",
-      "a": "نادي الشرقية إنبي",
-      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/8/5/381138136_829473065541495_2622633524029911606_n2026_8_5_23_33.webp",
-      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/8/5/enppi%20-%20sharkia12026_8_5_15_41.webp",
-      "t": "18:00",
-      "s": "1-2",
-      "st": "finished",
-      "ch": "ON Sport PLUS الأسبوع الثاني عشر انتهت",
-      "u": "https://www.yallakora.com/egyptian-league/3031/match/112161/%d8%a8%d8%aa%d8%b1%d9%88%d9%84-%d8%a3%d8%b3%d9%8a%d9%88%d8%b7-%d9%86%d8%a7%d8%af%d9%8a-%d8%a7%d9%84%d8%b4%d8%b1%d9%82%d9%8a%d8%a9-%d8%a5%d9%86%d8%a8%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a#MC_MatcheDetails"
-     },
-     {
-      "h": "البنك الأهلي",
-      "a": "القناة",
-      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/31/AhlyBank2018_7_31_17_33.jpg",
-      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/10/9/AlQanah2018_10_9_12_34.jpg",
-      "t": "21:00",
-      "s": "1-0",
-      "st": "live",
-      "ch": "ON Sport MAX الأسبوع الثاني عشر الشوط الثاني",
-      "u": "https://www.yallakora.com/egyptian-league/3031/match/112162/%d8%a7%d9%84%d8%a8%d9%86%d9%83-%d8%a7%d9%84%d8%a3%d9%87%d9%84%d9%8a-%d8%a7%d9%84%d9%82%d9%86%d8%a7%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a#MC_MatcheDetails"
-     },
-     {
-      "h": "غزل المحلة",
-      "a": "المقاولون العرب",
-      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2024/9/11/ghazel12024_9_11_21_58.jpg",
-      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/Almokawloon2018_7_24_13_31.jpg",
-      "t": "21:00",
-      "s": "0-0",
-      "st": "live",
-      "ch": "ON Sport الأسبوع الثاني عشر الشوط الثاني",
-      "u": "https://www.yallakora.com/egyptian-league/3031/match/112163/%d8%ba%d8%b2%d9%84-%d8%a7%d9%84%d9%85%d8%ad%d9%84%d8%a9-%d8%a7%d9%84%d9%85%d9%82%d8%a7%d9%88%d9%84%d9%88%d9%86-%d8%a7%d9%84%d8%b9%d8%b1%d8%a8-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a#MC_MatcheDetails"
-     }
-    ]
-   },
-   {
-    "n": "كأس السوبر الإيطالي",
-    "matches": [
-     {
-      "h": "إنتر ميلان",
-      "a": "لاتسيو",
-      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/9/5/InterMilan2021_9_5_16_40.jpg",
-      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/Lazio2018_7_29_15_9.jpg",
-      "t": "23:00",
-      "s": "",
-      "st": "soon",
-      "ch": "‎MBC Action النهائي لم تبدأ",
-      "u": "https://www.yallakora.com/italian-super-cup/3078/match/115259/%d8%a5%d9%86%d8%aa%d8%b1-%d9%85%d9%8a%d9%84%d8%a7%d9%86--%d9%84%d8%a7%d8%aa%d8%b3%d9%8a%d9%88-%d9%83%d8%a3%d8%b3-%d8%a7%d9%84%d8%b3%d9%88%d8%a8%d8%b1-%d8%a7%d9%84%d8%a5%d9%8a%d8%b7%d8%a7%d9%84%d9%8a#MC_MatcheDetails"
-     }
-    ]
-   },
-   {
-    "n": "الدوري البرتغالي",
-    "matches": [
-     {
-      "h": "سبورتينج براجا",
-      "a": "أكاديميكو فيزيو",
-      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/30/SportingBraga2018_7_30_10_23.jpg",
-      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/8/2/medium_Emb_Ac_Viseu_AF_200x200_300_849bd92d0b2026_8_2_19_1.webp",
-      "t": "21:45",
-      "s": "0-0",
-      "st": "live",
-      "ch": "الأسبوع الخامس عشر الشوط الأول",
-      "u": "https://www.yallakora.com/primeira-liga/3038/match/114751/%d8%b3%d8%a8%d9%88%d8%b1%d8%aa%d9%8a%d9%86%d8%ac-%d8%a8%d8%b1%d8%a7%d8%ac%d8%a7-%d8%a3%d9%83%d8%a7%d8%af%d9%8a%d9%85%d9%8a%d9%83%d9%88-%d9%81%d9%8a%d8%b2%d9%8a%d9%88-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a8%d8%b1%d8%aa%d8%ba%d8%a7%d9%84%d9%8a#MC_MatcheDetails"
-     },
-     {
-      "h": "سبورتنج لشبونة",
-      "a": "إستوريل برايا",
-      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2020/8/5/Sporting-CP-Lisbon12020_8_5_16_42.jpg",
-      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2015/3/23/Estoril2015_3_23_18_36.jpg",
-      "t": "23:45",
-      "s": "",
-      "st": "soon",
-      "ch": "الأسبوع الخامس عشر لم تبدأ",
-      "u": "https://www.yallakora.com/primeira-liga/3038/match/114757/%d8%b3%d8%a8%d9%88%d8%b1%d8%aa%d9%86%d8%ac-%d9%84%d8%b4%d8%a8%d9%88%d9%86%d8%a9-%d8%a5%d8%b3%d8%aa%d9%88%d8%b1%d9%8a%d9%84-%d8%a8%d8%b1%d8%a7%d9%8a%d8%a7-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a8%d8%b1%d8%aa%d8%ba%d8%a7%d9%84%d9%8a#MC_MatcheDetails"
-     }
-    ]
-   },
-   {
-    "n": "الدوري التونسي",
-    "matches": [
-     {
-      "h": "الترجى الرياضي",
-      "a": "الترجي الجرجيسي",
-      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/8/18/AlTraji2018_8_18_22_5.jpg",
-      "ai": "https://mediayk.gemini.media/img/yallakora/teamlogo/AlTaraggiAlGergesi6-10-2010-21-22-21.png",
-      "t": "16:00",
-      "s": "3-0",
-      "st": "finished",
-      "ch": "الأسبوع الحادي عشر انتهت",
-      "u": "https://www.yallakora.com/tunisian-league/3044/match/115225/%d8%a7%d9%84%d8%aa%d8%b1%d8%ac%d9%89-%d8%a7%d9%84%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a-%d8%a7%d9%84%d8%aa%d8%b1%d8%ac%d9%8a-%d8%a7%d9%84%d8%ac%d8%b1%d8%ac%d9%8a%d8%b3%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%aa%d9%88%d9%86%d8%b3%d9%8a#MC_MatcheDetails"
-     }
-    ]
-   }
-  ]
+  "leagues": []
  }
 }
