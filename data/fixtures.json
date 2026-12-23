@@ -1,6 +1,6 @@
 {
  "fixtures": {
-  "updated": "23/12 01:07 بتوقيت الرياض",
+  "updated": "23/12 04:42 بتوقيت الرياض",
   "src": "ESPN + يلا كورة (https://www.yallakora.com/matches-center)",
   "leagues": [
    {
@@ -342,8 +342,155 @@
   "note": "المصادر: ESPN للقادمة والمباشرة والنتائج، ويلا كورة لمركز المباريات بالعربي. المواعيد بتوقيت الرياض."
  },
  "yalla": {
-  "updated": "23/12 01:07 بتوقيت الرياض",
+  "updated": "23/12 04:42 بتوقيت الرياض",
   "src": "https://www.yallakora.com/matches-center",
-  "leagues": []
+  "leagues": [
+   {
+    "n": "الدوري المصري",
+    "matches": [
+     {
+      "h": "المصري",
+      "a": "الجونة",
+      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/elmasry2018_7_24_13_30.jpg",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/Elgouna2018_7_24_13_34.jpg",
+      "t": "18:00",
+      "s": "",
+      "st": "soon",
+      "ch": "ON Sport PLUS الأسبوع الثاني عشر لم تبدأ",
+      "u": "https://www.yallakora.com/egyptian-league/3031/match/112164/%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a-%d8%a7%d9%84%d8%ac%d9%88%d9%86%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a#MC_MatcheDetails"
+     },
+     {
+      "h": "سموحة",
+      "a": "بيراميدز",
+      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/Smouha2018_7_24_13_32.jpg",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2020/12/17/PyramidsFC2020_12_17_17_30.jpg",
+      "t": "21:00",
+      "s": "",
+      "st": "soon",
+      "ch": "ON Sport MAX الأسبوع الثاني عشر لم تبدأ",
+      "u": "https://www.yallakora.com/egyptian-league/3031/match/112165/%d8%b3%d9%85%d9%88%d8%ad%d8%a9-%d8%a8%d9%8a%d8%b1%d8%a7%d9%85%d9%8a%d8%af%d8%b2-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a#MC_MatcheDetails"
+     },
+     {
+      "h": "الزمالك",
+      "a": "طلائع الجيش",
+      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/Zamalek2018_7_24_13_31.jpg",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2020/12/17/TalaeaElgaish2020_12_17_17_56.jpg",
+      "t": "21:00",
+      "s": "",
+      "st": "soon",
+      "ch": "ON Sport الأسبوع الثاني عشر لم تبدأ",
+      "u": "https://www.yallakora.com/egyptian-league/3031/match/112166/%d8%a7%d9%84%d8%b2%d9%85%d8%a7%d9%84%d9%83-%d8%b7%d9%84%d8%a7%d8%a6%d8%b9-%d8%a7%d9%84%d8%ac%d9%8a%d8%b4-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a#MC_MatcheDetails"
+     }
+    ]
+   },
+   {
+    "n": "الدوري الإماراتي",
+    "matches": [
+     {
+      "h": "حتا",
+      "a": "يونايتد اف سي",
+      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/8/2/logoL_1374551152026_8_2_20_26.webp",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/8/2/527001955_122093570684972004_1405618893921874169_n2026_8_2_20_36.webp",
+      "t": "15:50",
+      "s": "",
+      "st": "soon",
+      "ch": "الأسبوع الثاني عشر لم تبدأ",
+      "u": "https://www.yallakora.com/uael-league/3042/match/114860/%d8%ad%d8%aa%d8%a7-%d9%8a%d9%88%d9%86%d8%a7%d9%8a%d8%aa%d8%af-%d8%a7%d9%81-%d8%b3%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%85%d8%a7%d8%b1%d8%a7%d8%aa%d9%8a#MC_MatcheDetails"
+     },
+     {
+      "h": "اتحاد كلباء",
+      "a": "بني ياس",
+      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/8/2/122026_8_2_20_27.webp",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/26/BaniYas2018_7_26_11_52.jpg",
+      "t": "15:50",
+      "s": "",
+      "st": "soon",
+      "ch": "الأسبوع الثاني عشر لم تبدأ",
+      "u": "https://www.yallakora.com/uael-league/3042/match/114861/%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d9%83%d9%84%d8%a8%d8%a7%d8%a1-%d8%a8%d9%86%d9%8a-%d9%8a%d8%a7%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%85%d8%a7%d8%b1%d8%a7%d8%aa%d9%8a#MC_MatcheDetails"
+     },
+     {
+      "h": "عجمان",
+      "a": "الوصل",
+      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/9/8/AjmanClub2021_9_8_10_19.jpg",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/25/Alwasl2018_7_25_15_22.jpg",
+      "t": "18:35",
+      "s": "",
+      "st": "soon",
+      "ch": "الأسبوع الثاني عشر لم تبدأ",
+      "u": "https://www.yallakora.com/uael-league/3042/match/114862/%d8%b9%d8%ac%d9%85%d8%a7%d9%86-%d8%a7%d9%84%d9%88%d8%b5%d9%84-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%85%d8%a7%d8%b1%d8%a7%d8%aa%d9%8a#MC_MatcheDetails"
+     }
+    ]
+   },
+   {
+    "n": "الدوري المغربي",
+    "matches": [
+     {
+      "h": "نهضة بركان",
+      "a": "وداد تمارة",
+      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/9/23/NahdetBourkan2021_9_23_16_20.jpg",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/10/31/WST%20tamara12026_10_31_18_23.webp",
+      "t": "19:00",
+      "s": "",
+      "st": "soon",
+      "ch": "الأسبوع الحادي عشر لم تبدأ",
+      "u": "https://www.yallakora.com/morrocan-league/3043/match/115270/%d9%86%d9%87%d8%b6%d8%a9-%d8%a8%d8%b1%d9%83%d8%a7%d9%86-%d9%88%d8%af%d8%a7%d8%af-%d8%aa%d9%85%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8%d9%8a#MC_MatcheDetails"
+     },
+     {
+      "h": "المغرب الفاسي",
+      "a": "المغرب التطواني",
+      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/9/23/MAS2021_9_23_16_16.jpg",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/AlmaghrebEltetwany2018_7_24_17_50.jpg",
+      "t": "21:00",
+      "s": "",
+      "st": "soon",
+      "ch": "الأسبوع الحادي عشر لم تبدأ",
+      "u": "https://www.yallakora.com/morrocan-league/3043/match/115271/%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d8%a7%d9%84%d9%81%d8%a7%d8%b3%d9%8a-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d8%a7%d9%84%d8%aa%d8%b7%d9%88%d8%a7%d9%86%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8%d9%8a#MC_MatcheDetails"
+     },
+     {
+      "h": "الجيش الملكي",
+      "a": "أمل تزنيت",
+      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/AlgaishElmalaky2018_7_24_17_49.jpg",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/10/31/Usat-logo12026_10_31_17_14.webp",
+      "t": "23:00",
+      "s": "",
+      "st": "soon",
+      "ch": "الأسبوع الحادي عشر لم تبدأ",
+      "u": "https://www.yallakora.com/morrocan-league/3043/match/115272/%d8%a7%d9%84%d8%ac%d9%8a%d8%b4-%d8%a7%d9%84%d9%85%d9%84%d9%83%d9%8a-%d8%a3%d9%85%d9%84-%d8%aa%d8%b2%d9%86%d9%8a%d8%aa-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8%d9%8a#MC_MatcheDetails"
+     }
+    ]
+   },
+   {
+    "n": "الدوري التونسي",
+    "matches": [
+     {
+      "h": "مستقبل المرسى",
+      "a": "الافريقي التونسي",
+      "hi": "https://mediayk.gemini.media/img/yallakora/teamlogo/MustaqbalAlQasrayn6-10-2010-21-21-40.png",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/Africain2018_7_24_12_32.jpg",
+      "t": "16:00",
+      "s": "",
+      "st": "soon",
+      "ch": "الأسبوع الحادي عشر لم تبدأ",
+      "u": "https://www.yallakora.com/tunisian-league/3044/match/115226/%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d8%a7%d9%84%d9%85%d8%b1%d8%b3%d9%89-%d8%a7%d9%84%d8%a7%d9%81%d8%b1%d9%8a%d9%82%d9%8a-%d8%a7%d9%84%d8%aa%d9%88%d9%86%d8%b3%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%aa%d9%88%d9%86%d8%b3%d9%8a#MC_MatcheDetails"
+     }
+    ]
+   },
+   {
+    "n": "كأس السوبر السعودي",
+    "matches": [
+     {
+      "h": "أهلي جدة",
+      "a": "النصر",
+      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2025/8/20/al-ahli-logo-png22025_8_20_16_10.webp",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2025/5/19/xdDArNPC_400x4002025_5_19_22_38.webp",
+      "t": "19:00",
+      "s": "",
+      "st": "soon",
+      "ch": "ثمانية 1 النهائي لم تبدأ",
+      "u": "https://www.yallakora.com/saudi-super-cup/3077/match/115361/%d8%a3%d9%87%d9%84%d9%8a-%d8%ac%d8%af%d8%a9-%d8%a7%d9%84%d9%86%d8%b5%d8%b1-%d9%83%d8%a3%d8%b3-%d8%a7%d9%84%d8%b3%d9%88%d8%a8%d8%b1-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a#MC_MatcheDetails"
+     }
+    ]
+   }
+  ]
  }
 }
