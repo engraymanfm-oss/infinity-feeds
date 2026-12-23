@@ -1038,7 +1038,7 @@ def js_json_pairs(items) -> str:
 # خبر من موقع لم يُطلبه. المفاتيح هنا تُستخدم كذلك في الصفحة (SEC_FEEDS).
 SOURCE_FEEDS = {
     "ARSP": ("https://news.google.com/rss/search?hl=ar&gl=SA&ceid=SA:ar&q="
-             "site:kooora.com+OR+site:filgoal.com+OR+site:goal.com+OR+site:beinsports.com"
+             "site:kooora.com+OR+site:filgoal.com+OR+site:yallakora.com+OR+site:goal.com+OR+site:beinsports.com"
              "+OR+site:arabic.sport360.com+OR+site:marca.com+when:3d", "رياضة عربية — مصادر التقرير"),
     "ARCIN": ("https://news.google.com/rss/search?hl=ar&gl=SA&ceid=SA:ar&q="
               "site:elcinema.com+OR+site:etbilarabi.com+when:5d", "سينما عربية — مصادر التقرير"),
