@@ -1,11 +1,11 @@
 {
  "fixtures": {
-  "updated": "24/12 23:53 بتوقيت الرياض",
+  "updated": "25/12 00:29 بتوقيت الرياض",
   "src": "ESPN + يلا كورة (https://www.yallakora.com/matches-center)",
   "leagues": [
    {
     "n": "الدوري الإنجليزي",
-    "round": "26–27 ديسمبر",
+    "round": "26–29 ديسمبر",
     "fx": [
      [
       "2026-12-26T15:30",
@@ -56,6 +56,21 @@
       "2026-12-27T22:00",
       "Crystal Palace",
       "Arsenal"
+     ],
+     [
+      "2026-12-29T22:30",
+      "Hull City",
+      "Leeds United"
+     ],
+     [
+      "2026-12-29T22:30",
+      "Tottenham Hotspur",
+      "Brighton & Hove Albion"
+     ],
+     [
+      "2026-12-29T23:15",
+      "Everton",
+      "Manchester City"
      ]
     ]
    }
@@ -215,7 +230,7 @@
    },
    {
     "n": "الدوري السعودي (روشن)",
-    "round": "17–21 ديسمبر",
+    "round": "18–21 ديسمبر",
     "fx": [
      [
       "2026-12-21T20:00",
@@ -244,20 +259,6 @@
       "Al Diriyah",
       1,
       5
-     ],
-     [
-      "2026-12-17T19:00",
-      "Al Hilal",
-      "Abha",
-      1,
-      0
-     ],
-     [
-      "2026-12-17T17:45",
-      "Al Riyadh",
-      "Al Ittihad",
-      0,
-      2
      ]
     ]
    }
@@ -303,20 +304,19 @@
    "Manchester United": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
    "Chelsea": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
    "Aston Villa": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-   "Al Riyadh": "https://a.espncdn.com/i/teamlogos/soccer/500/21965.png",
-   "Al Ittihad": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
-   "Al Hilal": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
-   "Abha": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
    "Al Khaleej": "https://a.espncdn.com/i/teamlogos/soccer/500/21829.png",
    "Al Diriyah": "https://a.espncdn.com/i/teamlogos/soccer/500/131746.png",
    "Al Taawoun": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
    "Al Faisaly": "https://a.espncdn.com/i/teamlogos/soccer/500/21446.png",
+   "Al Riyadh": "https://a.espncdn.com/i/teamlogos/soccer/500/21965.png",
+   "Al Hilal": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+   "Al Ittihad": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
    "Al Shabab": "https://a.espncdn.com/i/teamlogos/soccer/500/793.png"
   },
   "note": "المصادر: ESPN للقادمة والمباشرة والنتائج، ويلا كورة لمركز المباريات بالعربي. المواعيد بتوقيت الرياض."
  },
  "yalla": {
-  "updated": "24/12 23:54 بتوقيت الرياض",
+  "updated": "25/12 00:29 بتوقيت الرياض",
   "src": "https://www.yallakora.com/matches-center",
   "leagues": [
    {
