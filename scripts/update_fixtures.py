@@ -11,7 +11,7 @@
 * `yalla` — مباريات اليوم من مركز مباريات يلا كورة بالعربي (حالة، نتيجة، توقيت، شعارات، رابط).
   المفتاح `YALLA` في صفحة المنصة يساوي هذا الكائن كما هو.
 
-يُستدعى من `update_news.py` في كل دورة (قسم all/football) ويمكن تشغيله منفردًا:
+يُستدعى من `build_barca.py` (ورك فلو Barca Live) كل 15 دقيقة، ولا تشغّله دورة الأخبار (5.9.9) ويمكن تشغيله منفردًا:
 
     python3 scripts/update_fixtures.py            # يكتب data/fixtures.json
     python3 scripts/update_fixtures.py --dry      # يعرض ما سيكتبه فقط

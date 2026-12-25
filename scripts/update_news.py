@@ -1305,13 +1305,9 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001
             print(f"   !! كتالوج الأنمي تعذّر: {type(exc).__name__}", file=sys.stderr)
 
-    # v27: جدول المباريات (ESPN + يلا كورة) ثم بيانات الزبدة للأفلام والأنمي
-    if SECTION in ("all", "football"):
-        try:
-            import subprocess
-            subprocess.run([sys.executable, str(HERE / "update_fixtures.py")], check=False, timeout=240)
-        except Exception as exc:                                # noqa: BLE001
-            print(f"   !! جدول المباريات تعذّر: {type(exc).__name__}: {exc}", file=sys.stderr)
+    # جدول المباريات data/fixtures.json ملك Barca Live وحده (كل 15 دقيقة عبر build_barca.py ← update_fixtures.py).
+    # 5.9.9: دورة الأخبار كانت تشغّله أيضًا فتكتب fixtures.json ثم يتعارض كوميتها مع كوميت Barca Live
+    # (CONFLICT in data/fixtures.json). أُزيل الاستدعاء هنا فلا تلمس دورة الأخبار الملف، ويبقى تحديثه كل 15 دقيقة.
     if SECTION in ("all", "anime_movies", "apps_games"):
         try:
             import b3_meta
