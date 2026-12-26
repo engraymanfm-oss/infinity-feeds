@@ -1,20 +1,12 @@
 {
  "fixtures": {
-  "updated": "27/12 00:50 بتوقيت الرياض",
+  "updated": "27/12 01:27 بتوقيت الرياض",
   "src": "ESPN + يلا كورة (https://www.yallakora.com/matches-center)",
   "leagues": [
    {
     "n": "الدوري الإنجليزي",
-    "round": "26–30 ديسمبر",
+    "round": "27–30 ديسمبر",
     "fx": [
-     [
-      "2026-12-26T23:00",
-      "Newcastle United",
-      "Manchester City",
-      1,
-      2,
-      "مباشر · 90'+1'"
-     ],
      [
       "2026-12-27T17:00",
       "Coventry City",
@@ -157,6 +149,13 @@
     "n": "الدوري الإنجليزي",
     "round": "20–26 ديسمبر",
     "fx": [
+     [
+      "2026-12-26T23:00",
+      "Newcastle United",
+      "Manchester City",
+      1,
+      2
+     ],
      [
       "2026-12-26T20:30",
       "Hull City",
@@ -303,7 +302,7 @@
   "note": "المصادر: ESPN للقادمة والمباشرة والنتائج، ويلا كورة لمركز المباريات بالعربي. المواعيد بتوقيت الرياض."
  },
  "yalla": {
-  "updated": "27/12 00:50 بتوقيت الرياض",
+  "updated": "27/12 01:27 بتوقيت الرياض",
   "src": "https://www.yallakora.com/matches-center",
   "leagues": []
  }
