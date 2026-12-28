@@ -1,11 +1,11 @@
 {
  "fixtures": {
-  "updated": "27/12 23:53 بتوقيت الرياض",
+  "updated": "28/12 03:43 بتوقيت الرياض",
   "src": "ESPN + يلا كورة (https://www.yallakora.com/matches-center)",
   "leagues": [
    {
     "n": "الدوري الإنجليزي",
-    "round": "29–30 ديسمبر",
+    "round": "1–30 ديسمبر",
     "fx": [
      [
       "2026-12-29T22:30",
@@ -56,12 +56,17 @@
       "2026-12-30T23:15",
       "Ipswich Town",
       "Chelsea"
+     ],
+     [
+      "2027-01-01T23:00",
+      "Leeds United",
+      "Everton"
      ]
     ]
    },
    {
     "n": "الدوري السعودي (روشن)",
-    "round": "31 ديسمبر",
+    "round": "1–31 ديسمبر",
     "fx": [
      [
       "2026-12-31T16:10",
@@ -77,6 +82,21 @@
       "2026-12-31T20:00",
       "Al Ittihad",
       "Al Taawoun"
+     ],
+     [
+      "2027-01-01T15:50",
+      "Abha",
+      "Al Fateh"
+     ],
+     [
+      "2027-01-01T17:00",
+      "Neom SC",
+      "Al Ahli"
+     ],
+     [
+      "2027-01-01T19:30",
+      "Al Nassr",
+      "Al Hilal"
      ]
     ]
    }
@@ -84,7 +104,7 @@
   "results": [
    {
     "n": "الدوري الإسباني",
-    "round": "20–21 ديسمبر",
+    "round": "21 ديسمبر",
     "fx": [
      [
       "2026-12-21T23:00",
@@ -92,47 +112,12 @@
       "Real Betis",
       2,
       1
-     ],
-     [
-      "2026-12-20T23:00",
-      "Deportivo",
-      "Real Madrid",
-      0,
-      3
-     ],
-     [
-      "2026-12-20T20:30",
-      "Getafe",
-      "Levante",
-      1,
-      0
-     ],
-     [
-      "2026-12-20T20:30",
-      "Alavés",
-      "Elche",
-      2,
-      0
-     ],
-     [
-      "2026-12-20T18:15",
-      "Celta Vigo",
-      "Atlético Madrid",
-      0,
-      2
-     ],
-     [
-      "2026-12-20T16:00",
-      "Rayo Vallecano",
-      "Málaga",
-      3,
-      2
      ]
     ]
    },
    {
     "n": "الدوري الإنجليزي",
-    "round": "20–27 ديسمبر",
+    "round": "21–27 ديسمبر",
     "fx": [
      [
       "2026-12-27T22:00",
@@ -210,27 +195,6 @@
       "Aston Villa",
       0,
       2
-     ],
-     [
-      "2026-12-20T19:30",
-      "Arsenal",
-      "Manchester United",
-      3,
-      2
-     ],
-     [
-      "2026-12-20T17:00",
-      "Sunderland",
-      "Crystal Palace",
-      2,
-      2
-     ],
-     [
-      "2026-12-20T17:00",
-      "Nottingham Forest",
-      "Everton",
-      2,
-      1
      ]
     ]
    },
@@ -256,30 +220,16 @@
    }
   ],
   "logos": {
-   "Rayo Vallecano": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
-   "Málaga": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
-   "Celta Vigo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
-   "Atlético Madrid": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
-   "Alavés": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
-   "Elche": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
-   "Getafe": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
-   "Levante": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
-   "Deportivo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
-   "Real Madrid": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
    "Athletic Club": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
    "Real Betis": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
-   "Brighton & Hove Albion": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-   "Ipswich Town": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
-   "Nottingham Forest": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
-   "Everton": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-   "Sunderland": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-   "Crystal Palace": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-   "Arsenal": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-   "Manchester United": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
    "Chelsea": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
    "Aston Villa": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
    "Leeds United": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+   "Everton": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+   "Sunderland": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
    "Fulham": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+   "Brighton & Hove Albion": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+   "Ipswich Town": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
    "Brentford": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
    "Tottenham Hotspur": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
    "AFC Bournemouth": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
@@ -288,6 +238,10 @@
    "Newcastle United": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
    "Manchester City": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
    "Coventry City": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+   "Manchester United": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+   "Nottingham Forest": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+   "Crystal Palace": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+   "Arsenal": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
    "Al Riyadh": "https://a.espncdn.com/i/teamlogos/soccer/500/21965.png",
    "Al Hilal": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
    "Al Ittihad": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
@@ -296,12 +250,17 @@
    "Al Fayha": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
    "Al Kholood": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
    "Al Hazem": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
-   "Al Taawoun": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png"
+   "Al Taawoun": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
+   "Abha": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
+   "Al Fateh": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png",
+   "Neom SC": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+   "Al Ahli": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
+   "Al Nassr": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png"
   },
   "note": "المصادر: ESPN للقادمة والمباشرة والنتائج، ويلا كورة لمركز المباريات بالعربي. المواعيد بتوقيت الرياض."
  },
  "yalla": {
-  "updated": "",
+  "updated": "28/12 03:43 بتوقيت الرياض",
   "src": "https://www.yallakora.com/matches-center",
   "leagues": []
  }
