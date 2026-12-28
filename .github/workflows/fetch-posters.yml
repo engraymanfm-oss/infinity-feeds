@@ -1,0 +1,88 @@
+name: Posters Daily · بوسترات يومية
+
+# بوسترات رسمية أصلية كل يوم 10:00 صباحًا بتوقيت الرياض (07:00 UTC) — 0 كريديت.
+#  · الأنمي: AniList GraphQL (بلا مفتاح) → data/posters.json · الغلاف الرسمي extraLarge
+#  · الألعاب: Steam Store (بلا مفتاح) → poster المكتبة library_600x900 الرسمي (وبدائله)
+#  · الأفلام: TMDB عبر السرّ الاختياري TMDB_API_KEY؛ إن لم يوجد تُتخطّى الأفلام بمخرج واضح
+#  · كل رابط بوستر يُفحَص HTTP 200 + image/* قبل القبول، وبلا أي تكرار مع الكتالوجات أو الدفعات السابقة.
+#  · المستودع عام: لا أسرار في المخرجات، والحارس يفحص ما سيُدفع قبل الكوميت.
+#
+# مقترح — لم يُدفَع بعد (اختبار الخيار 1 · 2026-12-27). بعد الموافقة يوضع في:
+#   .github/workflows/fetch-posters.yml
+
+on:
+  schedule:
+    - cron: '0 7 * * *'      # 10:00 Asia/Riyadh
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'عدد البوسترات لكل مصدر (افتراضي 200)'
+        type: string
+        default: '200'
+      sections:
+        description: 'الأقسام: anime,games,movies'
+        type: string
+        default: 'anime,games,movies'
+      dry_run:
+        description: 'عدّ فقط بلا كتابة ولا كوميت'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: posters-daily
+  cancel-in-progress: false
+
+jobs:
+  posters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # اختياري: مفتاح TMDB المجاني. بدونه تُتخطّى الأفلام برسالة واضحة ولا يُختلق أي بوستر.
+      TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+
+      - name: سحب البوسترات والتحقق منها
+        run: |
+          LIMIT="${{ github.event.inputs.limit || '200' }}"
+          SECTIONS="${{ github.event.inputs.sections || 'anime,games,movies' }}"
+          EXTRA=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          echo "limit=$LIMIT · sections=$SECTIONS $EXTRA"
+          python3 scripts/fetch_posters.py --limit "$LIMIT" --sections "$SECTIONS" --out data/posters.json $EXTRA
+
+      - name: Commit and push if changed
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          git config user.name "infinity-feeds-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/posters.json
+          python3 scripts/guard_secrets.py --staged
+          if git diff --cached --quiet; then
+            echo "لا تغييرات — لا كوميت"
+            exit 0
+          fi
+          git commit -m "posters: بوسترات رسمية يومية (أنمي · ألعاب · أفلام) [skip ci]"
+          # المستودع يُكتب كل 15 دقيقة (Barca Live) وكل 3 ساعات (News Feeds) — نربط فوقهم
+          # ونعيد المحاولة؛ تعارضنا الوحيد الممكن data/posters.json ولا يلمسه غيرنا.
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash -q origin main; then
+              if git push; then
+                echo "تم الرفع من المحاولة $i"
+                exit 0
+              fi
+            else
+              echo "تعارض أثناء الريبيس — المحاولة $i"
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep 20
+          done
+          exit 1
