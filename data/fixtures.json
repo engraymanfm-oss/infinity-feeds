@@ -1,11 +1,11 @@
 {
  "fixtures": {
-  "updated": "30/12 21:28 بتوقيت الرياض",
+  "updated": "31/12 02:56 بتوقيت الرياض",
   "src": "ESPN + يلا كورة (https://www.yallakora.com/matches-center)",
   "leagues": [
    {
     "n": "الدوري الإسباني",
-    "round": "2–3 يناير",
+    "round": "2–4 يناير",
     "fx": [
      [
       "2027-01-02T16:00",
@@ -51,48 +51,18 @@
       "2027-01-03T23:00",
       "Celta Vigo",
       "Deportivo"
+     ],
+     [
+      "2027-01-04T23:00",
+      "Real Betis",
+      "Alavés"
      ]
     ]
    },
    {
     "n": "الدوري الإنجليزي",
-    "round": "1–30 ديسمبر",
+    "round": "1–3 يناير",
     "fx": [
-     [
-      "2026-12-30T22:30",
-      "Coventry City",
-      "Brentford"
-     ],
-     [
-      "2026-12-30T22:30",
-      "Crystal Palace",
-      "AFC Bournemouth"
-     ],
-     [
-      "2026-12-30T22:30",
-      "Fulham",
-      "Arsenal"
-     ],
-     [
-      "2026-12-30T22:30",
-      "Manchester United",
-      "Sunderland"
-     ],
-     [
-      "2026-12-30T22:30",
-      "Newcastle United",
-      "Nottingham Forest"
-     ],
-     [
-      "2026-12-30T23:15",
-      "Aston Villa",
-      "Liverpool"
-     ],
-     [
-      "2026-12-30T23:15",
-      "Ipswich Town",
-      "Chelsea"
-     ],
      [
       "2027-01-01T23:00",
       "Leeds United",
@@ -127,6 +97,21 @@
       "2027-01-02T18:00",
       "Sunderland",
       "Hull City"
+     ],
+     [
+      "2027-01-02T20:30",
+      "AFC Bournemouth",
+      "Aston Villa"
+     ],
+     [
+      "2027-01-03T17:00",
+      "Chelsea",
+      "Newcastle United"
+     ],
+     [
+      "2027-01-03T19:30",
+      "Manchester City",
+      "Tottenham Hotspur"
      ]
     ]
    },
@@ -185,8 +170,57 @@
   "results": [
    {
     "n": "الدوري الإنجليزي",
-    "round": "26–29 ديسمبر",
+    "round": "26–30 ديسمبر",
     "fx": [
+     [
+      "2026-12-30T23:15",
+      "Ipswich Town",
+      "Chelsea",
+      0,
+      4
+     ],
+     [
+      "2026-12-30T23:15",
+      "Aston Villa",
+      "Liverpool",
+      2,
+      5
+     ],
+     [
+      "2026-12-30T22:30",
+      "Newcastle United",
+      "Nottingham Forest",
+      2,
+      2
+     ],
+     [
+      "2026-12-30T22:30",
+      "Manchester United",
+      "Sunderland",
+      2,
+      0
+     ],
+     [
+      "2026-12-30T22:30",
+      "Fulham",
+      "Arsenal",
+      1,
+      2
+     ],
+     [
+      "2026-12-30T22:30",
+      "Crystal Palace",
+      "AFC Bournemouth",
+      0,
+      2
+     ],
+     [
+      "2026-12-30T22:30",
+      "Coventry City",
+      "Brentford",
+      1,
+      3
+     ],
      [
       "2026-12-29T23:15",
       "Everton",
@@ -235,48 +269,6 @@
       "Manchester City",
       1,
       2
-     ],
-     [
-      "2026-12-26T20:30",
-      "Hull City",
-      "Liverpool",
-      1,
-      1
-     ],
-     [
-      "2026-12-26T18:00",
-      "Tottenham Hotspur",
-      "AFC Bournemouth",
-      1,
-      0
-     ],
-     [
-      "2026-12-26T18:00",
-      "Ipswich Town",
-      "Brentford",
-      0,
-      0
-     ],
-     [
-      "2026-12-26T18:00",
-      "Fulham",
-      "Brighton & Hove Albion",
-      0,
-      4
-     ],
-     [
-      "2026-12-26T18:00",
-      "Everton",
-      "Sunderland",
-      0,
-      2
-     ],
-     [
-      "2026-12-26T15:30",
-      "Aston Villa",
-      "Leeds United",
-      2,
-      0
      ]
     ]
    }
@@ -300,6 +292,8 @@
    "Athletic Club": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
    "Celta Vigo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
    "Deportivo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
+   "Real Betis": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+   "Alavés": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
    "Aston Villa": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
    "Leeds United": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
    "Everton": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
@@ -342,8 +336,90 @@
   "note": "المصادر: ESPN للقادمة والمباشرة والنتائج، ويلا كورة لمركز المباريات بالعربي. المواعيد بتوقيت الرياض."
  },
  "yalla": {
-  "updated": "",
+  "updated": "31/12 02:56 بتوقيت الرياض",
   "src": "https://www.yallakora.com/matches-center",
-  "leagues": []
+  "leagues": [
+   {
+    "n": "كأس مصر",
+    "matches": [
+     {
+      "h": "بيراميدز",
+      "a": "البنك الأهلي",
+      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2020/12/17/PyramidsFC2020_12_17_17_30.jpg",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/31/AhlyBank2018_7_31_17_33.jpg",
+      "t": "16:00",
+      "s": "",
+      "st": "soon",
+      "ch": "ON Sport MAX دور الـ 16 لم تبدأ",
+      "u": "https://www.yallakora.com/egypt-cup/3066/match/114468/%d8%a8%d9%8a%d8%b1%d8%a7%d9%85%d9%8a%d8%af%d8%b2-%d8%a7%d9%84%d8%a8%d9%86%d9%83-%d8%a7%d9%84%d8%a3%d9%87%d9%84%d9%8a-%d9%83%d8%a3%d8%b3-%d9%85%d8%b5%d8%b1#MC_MatcheDetails"
+     },
+     {
+      "h": "الزمالك",
+      "a": "نادي الشرقية إنبي",
+      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/Zamalek2018_7_24_13_31.jpg",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/8/5/enppi%20-%20sharkia12026_8_5_15_41.webp",
+      "t": "16:00",
+      "s": "",
+      "st": "soon",
+      "ch": "ON Sport دور الـ 16 لم تبدأ",
+      "u": "https://www.yallakora.com/egypt-cup/3066/match/114472/%d8%a7%d9%84%d8%b2%d9%85%d8%a7%d9%84%d9%83-%d9%86%d8%a7%d8%af%d9%8a-%d8%a7%d9%84%d8%b4%d8%b1%d9%82%d9%8a%d8%a9-%d8%a5%d9%86%d8%a8%d9%8a-%d9%83%d8%a3%d8%b3-%d9%85%d8%b5%d8%b1#MC_MatcheDetails"
+     }
+    ]
+   },
+   {
+    "n": "دوري القسم الثاني-أ",
+    "matches": [
+     {
+      "h": "تيم اف سي",
+      "a": "ديروط",
+      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2024/12/28/team-fc2024_12_28_15_23.jpg",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2016/3/30/22016_3_30_19_49.jpg",
+      "t": "15:30",
+      "s": "",
+      "st": "soon",
+      "ch": "الأسبوع التاسع عشر لم تبدأ",
+      "u": "https://www.yallakora.com/egyptian-second-division/3056/match/113410/%d8%aa%d9%8a%d9%85-%d8%a7%d9%81-%d8%b3%d9%8a-%d8%af%d9%8a%d8%b1%d9%88%d8%b7-%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%82%d8%b3%d9%85-%d8%a7%d9%84%d8%ab%d8%a7%d9%86%d9%8a-%d8%a3#MC_MatcheDetails"
+     }
+    ]
+   },
+   {
+    "n": "الدوري السعودي",
+    "matches": [
+     {
+      "h": "الاتفـــــاق",
+      "a": "الفيحاء",
+      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/25/Ettifaq2018_7_25_17_9.jpg",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/9/7/AlFayha2021_9_7_17_37.jpg",
+      "t": "16:10",
+      "s": "",
+      "st": "soon",
+      "ch": "ثمانية 1 الأسبوع السابع عشر لم تبدأ",
+      "u": "https://www.yallakora.com/ksa-league/3040/match/115197/%d8%a7%d9%84%d8%a7%d8%aa%d9%81%d9%80%d9%80%d9%80%d9%80%d9%80%d8%a7%d9%82-%d8%a7%d9%84%d9%81%d9%8a%d8%ad%d8%a7%d8%a1-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a#MC_MatcheDetails"
+     },
+     {
+      "h": "الخلود",
+      "a": "الحزم",
+      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2025/9/25/Al_Kholood_Club12025_9_25_0_22.webp",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/8/2/dowVFoYC_400x4002026_8_2_18_30.webp",
+      "t": "18:10",
+      "s": "",
+      "st": "soon",
+      "ch": "ثمانية 2 الأسبوع السابع عشر لم تبدأ",
+      "u": "https://www.yallakora.com/ksa-league/3040/match/115198/%d8%a7%d9%84%d8%ae%d9%84%d9%88%d8%af-%d8%a7%d9%84%d8%ad%d8%b2%d9%85-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a#MC_MatcheDetails"
+     },
+     {
+      "h": "الاتحاد",
+      "a": "التعاون",
+      "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/9/7/Ittihad2021_9_7_16_53.jpg",
+      "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2023/11/10/tawwoun2023_11_10_17_9.jpg",
+      "t": "20:00",
+      "s": "",
+      "st": "soon",
+      "ch": "ثمانية 1 الأسبوع السابع عشر لم تبدأ",
+      "u": "https://www.yallakora.com/ksa-league/3040/match/115199/%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%aa%d8%b9%d8%a7%d9%88%d9%86-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a#MC_MatcheDetails"
+     }
+    ]
+   }
+  ]
  }
 }
